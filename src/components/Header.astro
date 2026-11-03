@@ -13,7 +13,7 @@ const links = [
 ];
 ---
 
-<header class="site-header">
+<header class:list={['site-header', { 'home-site-header': path === '/' }]}>
   <div class="shell header-inner">
     <a class="wordmark" href="/">
       <span class="wordmark-avatar" aria-hidden="true">

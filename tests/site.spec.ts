@@ -59,6 +59,7 @@ test('homepage exposes the restored research system and supplied portrait', asyn
   const avatar = page.locator('.wordmark-avatar img');
   await expect(avatar).toBeVisible();
   await expect.poll(() => avatar.evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/mm-golam-hafiz-avatar.png');
   await expect(page.locator('.home-portrait figcaption')).toHaveCount(0);
 });
 

@@ -7,6 +7,9 @@ export default defineConfig({
   site: 'https://rafa404.github.io',
   output: 'static',
   trailingSlash: 'always',
+  devToolbar: {
+    enabled: false,
+  },
   integrations: [
     sitemap(),
     seoGraph({
