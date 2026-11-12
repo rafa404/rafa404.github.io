@@ -6,31 +6,36 @@ import { publications, type PublicationStatus } from '../../data/publications';
 const statusOrder: Record<PublicationStatus, number> = {
   Published: 0,
   'In press': 1,
-  Preprint: 2,
-  'Under review': 3,
-  Accepted: 4,
+  'Under review': 2,
+  Submitted: 3,
 };
 const records = [...publications].sort((a, b) => statusOrder[a.status] - statusOrder[b.status]);
-const filterOptions = ['All', 'Published', 'In press', 'Under review', 'Preprint'] as const;
-const slug = (status: string) => status.toLowerCase().replaceAll(' ', '-');
-const countFor = (status: string) => status === 'All' ? records.length : records.filter((record) => record.status === status).length;
+const statusCount = (status: PublicationStatus) => records.filter((record) => record.status === status).length;
+const preprintCount = records.filter((record) => record.preprint).length;
+const filterOptions = [
+  { key: 'all', label: 'All', count: records.length },
+  { key: 'published', label: 'Published', count: statusCount('Published') },
+  { key: 'in-press', label: 'In press', count: statusCount('In press') },
+  { key: 'under-review', label: 'Under review', count: statusCount('Under review') },
+  { key: 'submitted', label: 'Submitted', count: statusCount('Submitted') },
+  { key: 'public-preprint', label: 'Public preprint', count: preprintCount },
+];
 ---
 
 <BaseLayout
   title="Publications | M.M. Golam Hafiz"
-  description="Published, in-press, under-review, and preprint research by M.M. Golam Hafiz in trustworthy medical AI, federated learning, and clinical robustness."
+  description="Published, in-press, under-review, submitted, and publicly available preprint research by M.M. Golam Hafiz."
 >
   <header class="page-hero publication-index-hero">
-    <div class="shell">
-      <p class="page-kicker mono">Publications · updated November 2026</p>
-      <h1>Publications and current work.</h1>
-      <p>{records.length} journal articles, conference papers, preprints, and projects currently in peer review.</p>
-      <dl class="record-summary" aria-label="Publication status summary">
-        <div><dt>Published</dt><dd>{countFor('Published')}</dd></div>
-        <div><dt>In press</dt><dd>{countFor('In press')}</dd></div>
-        <div><dt>Under review</dt><dd>{countFor('Under review')}</dd></div>
-        <div><dt>Public preprint</dt><dd>{countFor('Preprint')}</dd></div>
-      </dl>
+    <div class="shell publication-index-grid">
+      <div>
+        <p class="page-kicker mono">Publication record · November 2026</p>
+        <h1>Publications.</h1>
+      </div>
+      <div>
+        <p>Peer-reviewed work and current manuscripts across medical imaging, federated learning, robust evaluation, and applied machine learning.</p>
+        <p class="record-summary-line mono">{statusCount('Published')} published · {statusCount('In press')} in press · {statusCount('Under review')} under review · {statusCount('Submitted')} submitted · {preprintCount} public preprints</p>
+      </div>
     </div>
   </header>
 
@@ -38,19 +43,19 @@ const countFor = (status: string) => status === 'All' ? records.length : records
     <div class="shell">
       <div class="ledger-toolbar">
         <div>
-          <h2 id="publication-ledger-title">All publications</h2>
+          <h2 id="publication-ledger-title">Complete record</h2>
           <p id="filter-result" aria-live="polite">Showing all {records.length} publications.</p>
         </div>
-        <div class="publication-filters" role="group" aria-label="Filter publications by status">
+        <div class="publication-filters" role="group" aria-label="Filter publications">
           {filterOptions.map((option) => (
             <button
               type="button"
               class="filter-button"
-              data-publication-filter={slug(option)}
-              aria-pressed={option === 'All' ? 'true' : 'false'}
+              data-publication-filter={option.key}
+              aria-pressed={option.key === 'all' ? 'true' : 'false'}
               aria-controls="publication-records"
             >
-              <span>{option}</span><span class="mono">{countFor(option)}</span>
+              <span>{option.label}</span><span class="mono">{option.count}</span>
             </button>
           ))}
         </div>
@@ -58,7 +63,11 @@ const countFor = (status: string) => status === 'All' ? records.length : records
 
       <div id="publication-records" class="publication-list publication-ledger">
         {records.map((publication, index) => (
-          <div data-publication-record data-status={slug(publication.status)}>
+          <div
+            data-publication-record
+            data-status={publication.status.toLowerCase().replaceAll(' ', '-')}
+            data-preprint={publication.preprint ? 'true' : 'false'}
+          >
             <PublicationCard publication={publication} index={index} />
           </div>
         ))}
@@ -74,12 +83,16 @@ const countFor = (status: string) => status === 'All' ? records.length : records
     const applyFilter = (filter: string, updateUrl = true) => {
       let visible = 0;
       records.forEach((record) => {
-        const show = filter === 'all' || record.dataset.status === filter;
+        const show = filter === 'all'
+          || (filter === 'public-preprint' ? record.dataset.preprint === 'true' : record.dataset.status === filter);
         record.hidden = !show;
         if (show) visible += 1;
       });
       buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.publicationFilter === filter)));
-      if (result) result.textContent = filter === 'all' ? `Showing all ${visible} publications.` : `Showing ${visible} ${filter.replace('-', ' ')} publications.`;
+      if (result) {
+        const activeLabel = buttons.find((button) => button.dataset.publicationFilter === filter)?.textContent?.replace(/\d+$/, '').trim();
+        result.textContent = filter === 'all' ? `Showing all ${visible} publications.` : `Showing ${visible} ${activeLabel?.toLowerCase()} records.`;
+      }
       if (updateUrl) {
         const url = new URL(window.location.href);
         if (filter === 'all') url.searchParams.delete('status');

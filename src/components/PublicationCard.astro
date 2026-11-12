@@ -7,15 +7,15 @@ interface Props {
   prominent?: boolean;
 }
 
-const { publication, index, prominent = false } = Astro.props;
+const { publication, prominent = false } = Astro.props;
 const authors = publication.authors;
 ---
 
 <article class:list={['publication-card', { prominent }]}>
-  <div class="publication-index mono" aria-hidden="true">{String((index ?? 0) + 1).padStart(2, '0')}</div>
   <div class="publication-main">
     <div class="publication-meta">
       <span class:list={['status', publication.status.toLowerCase().replaceAll(' ', '-')]}>{publication.status}</span>
+      {publication.preprint && <span class="availability mono">Public preprint</span>}
       {publication.rankingLabel && publication.rankingUrl && (
         <a class="journal-rank" href={publication.rankingUrl} target="_blank" rel="noopener noreferrer" aria-label={`${publication.rankingLabel}, ${publication.rankingSource}`}>
           {publication.rankingLabel} <span>· {publication.rankingSource}</span>
@@ -32,11 +32,14 @@ const authors = publication.authors;
         <><span class:list={{ 'author-self': author === 'M. M. Golam Hafiz' || author === 'M.M. Golam Hafiz' || author === 'M. M. Hafiz' }}>{author}</span>{i < authors.length - 1 ? ', ' : ''}</>
       ))}
     </p>
+    {prominent && publication.summary && <p class="publication-summary">{publication.summary}</p>}
+    {prominent && publication.contribution && <p class="publication-contribution"><strong>My contribution</strong>{publication.contribution}</p>}
     <p class="publication-areas">{publication.areas.join(' · ')}</p>
   </div>
-  {(!publication.metadataOnly || publication.doi || publication.codeUrl) && (
+  {(!publication.metadataOnly || publication.doi || publication.codeUrl || publication.preprint) && (
     <div class="publication-actions">
       {!publication.metadataOnly && <a href={`/publications/${publication.id}/`}>Read details</a>}
+      {publication.preprint && <a href={publication.preprint.url} target="_blank" rel="noopener noreferrer">Read preprint</a>}
       {publication.doi && <a href={`https://doi.org/${publication.doi}`} target="_blank" rel="noopener noreferrer">DOI</a>}
       {publication.codeUrl && <a href={publication.codeUrl} target="_blank" rel="noopener noreferrer">Code</a>}
     </div>

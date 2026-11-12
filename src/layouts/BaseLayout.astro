@@ -35,7 +35,6 @@ const {
   article,
   noindex = false,
 } = Astro.props;
-const isHome = Astro.url.pathname === '/';
 ---
 
 <!doctype html>
@@ -43,7 +42,7 @@ const isHome = Astro.url.pathname === '/';
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content={isHome ? '#111815' : '#f4f6f3'} />
+    <meta name="theme-color" content="#f6f7f4" />
     <link rel="preload" href={literataFont} as="font" type="font/woff2" crossorigin="anonymous" />
     <link rel="preload" href={schibstedFont} as="font" type="font/woff2" crossorigin="anonymous" />
     <Seo

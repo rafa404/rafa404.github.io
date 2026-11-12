@@ -12,6 +12,7 @@ for (const route of routes) {
   test(`${route.name} visual record`, async ({ page }, testInfo) => {
     test.setTimeout(60_000);
     await page.goto(route.path, { waitUntil: 'load' });
+    if (route.name === 'research') await page.locator('.architecture-disclosure > summary').click();
     await page.locator('img').evaluateAll((images) => {
       images.forEach((image) => { (image as HTMLImageElement).loading = 'eager'; });
     });
@@ -35,9 +36,6 @@ for (const route of routes) {
       window.scrollTo(0, 0);
       await new Promise((resolve) => window.setTimeout(resolve, 50));
     });
-    await page.locator('[data-reveal]').evaluateAll((elements) => {
-      elements.forEach((element) => element.classList.add('is-revealed'));
-    });
     await page.screenshot({
       path: `test-results/visual/${testInfo.project.name}-${route.name}.png`,
       fullPage: true,
@@ -48,6 +46,12 @@ for (const route of routes) {
         path: `test-results/visual/${testInfo.project.name}-home-viewport.png`,
         animations: 'disabled',
       });
+      await page.locator('.profile-portrait').screenshot({
+        path: `test-results/visual/${testInfo.project.name}-profile-portrait.png`,
+        animations: 'disabled',
+      });
+    }
+    if (route.name === 'research') {
       await page.locator('.plate-image').last().screenshot({
         path: `test-results/visual/${testInfo.project.name}-architecture-swin.png`,
         animations: 'disabled',

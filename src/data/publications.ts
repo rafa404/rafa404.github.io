@@ -1,4 +1,10 @@
-export type PublicationStatus = 'Published' | 'In press' | 'Preprint' | 'Accepted' | 'Under review';
+export type PublicationStatus = 'Published' | 'In press' | 'Under review' | 'Submitted';
+
+export interface PublicPreprint {
+  id: string;
+  url: string;
+  postedDate: string;
+}
 
 export interface Publication {
   id: string;
@@ -14,9 +20,12 @@ export interface Publication {
   pages?: string;
   doi?: string;
   officialUrl?: string;
+  preprint?: PublicPreprint;
   codeUrl?: string;
   abstract?: string;
   abstractSource?: string;
+  summary?: string;
+  contribution?: string;
   areas: string[];
   rankingLabel?: string;
   rankingSource?: string;
@@ -46,6 +55,8 @@ export const publications: Publication[] = [
     rankingLabel: 'Q1',
     rankingSource: 'SJR 2025',
     rankingUrl: 'https://www.scimagojr.com/journalsearch.php?q=21101080486&tip=sid',
+    summary: 'A boundary-focused Swin Transformer that pairs deep supervision with evidential uncertainty to make polyp segmentation more reliable under cross-dataset shift.',
+    contribution: 'Developed the uncertainty-calibrated, boundary-focused segmentation approach and contributed to deep supervision and reliability analysis.',
     featured: true,
   },
   {
@@ -65,6 +76,8 @@ export const publications: Publication[] = [
     codeUrl: 'https://github.com/rafa404/fed-ccg-osteosarcoma',
     abstract: 'Federated learning (FL) enables privacy-preserving training of medical image classifiers across institutions, but performance can degrade when client data are non-IID (Independent and Identically Distributed). This study proposes a combination of Federated Learning (FL) and Graph Neural Networks (GNN), a client-communication-graph–guided Federated Learning framework for three-class osteosarcoma histopathology tile classification (Non-Tumor, Non-Viable Tumor, and Viable Tumor). Three simulated clients train locally on disjoint partitions of the TCIA Osteosarcoma-Tumor-Assessment dataset (1,472 hematoxylin-and-eosin (H&E) stained image tiles), while validation and testing remain global. Inter-client similarity is estimated from local class-distribution features and used to construct a communication graph; a lightweight GraphSAGE module computes aggregation weights for graph-conditioned federated averaging. We benchmark multiple architectures under consistent preprocessing, augmentation, and early-stopped training, including VGG-19, DenseNet-121/161, ResNet-101, EfficientNet-B7, and a transformer baseline, Vision Transformer (ViT-B/16). EfficientNet-B7 achieved the best overall performance, reaching 93.94% test accuracy, 0.9394 weighted F1-score, and the lowest validation loss (0.1959). ResNet-101 was found to be closely competitive, and its test accuracy was 93.43%. ViT-B/16 obtained 82.83% accuracy, which means relatively poor performance in the analyzed data and training conditions. Overall, the results support graph-aware FL with strong CNN backbones for accurate, privacy-preserving osteosarcoma classification.',
     abstractSource: 'Publisher abstract, checked against the author-accepted manuscript',
+    summary: 'A graph-guided federated learning framework for privacy-preserving osteosarcoma histopathology classification across non-IID clients.',
+    contribution: 'Led the first-author study of client communication graphs for graph-conditioned federated aggregation and comparative model evaluation.',
     areas: ['Federated learning', 'Graph neural networks', 'Digital pathology'],
     featured: true,
   },
@@ -84,6 +97,8 @@ export const publications: Publication[] = [
     officialUrl: 'https://doi.org/10.1016/j.ibmed.2026.100472',
     abstract: 'Federated learning enables collaborative medical-image modelling without centralising raw data, but client heterogeneity and unstable prototype construction can limit personalised learning. This study presents FedPAXA-Net, a prototype-aligned personalised federated learning framework for eight-class gastrointestinal endoscopy image classification across three dataset-derived clients. The final configuration combines an ImageNet-pretrained ConvNeXt-Base backbone, lightweight client-local residual adapters, robust class prototypes estimated using a 10% coordinate-wise trimmed mean, training-only reliability weighting based on class support, within-class dispersion, and temporal stability, and soft-target cosine prototype alignment. Validation-only component analysis supported removal of ProtoAttention and squeeze-and-excitation recalibration from the final architecture. The data partition was additionally audited using exact hashing, repeated source and sequence identifiers, perceptual-hash screening, and manual review, yielding a final partition of 14,909 images comprising 12,509 training, 1,200 validation, and 1,200 held-out test images. An earlier controlled same-backbone held-out test benchmark showed that Ditto remained the strongest comparative baseline, motivating architectural simplification rather than a superiority claim for the original full configuration. After the revised architecture and audited partition were frozen, five-seed validation achieved a macro-F1 of 0.971079 ± 0.001115 with a 95% Student-t confidence interval of [0.969694, 0.972464]. Following completion of validation-based model selection, the five frozen checkpoints were evaluated once on the untouched held-out test set, yielding a macro-F1 of 0.970665 ± 0.000385 with a 95% confidence interval of [0.970187, 0.971142] and a mean worst-client F1 of 0.964961. The results support a simpler, auditable prototype-aligned federated design while highlighting the need for matched final-protocol baselines and independent institutional validation.',
     abstractSource: 'Publisher abstract',
+    summary: 'A personalized federated framework using client-local adapters and robust, reliability-weighted class prototypes for gastrointestinal image classification.',
+    contribution: 'Contributed client-local adaptation and reliability-weighted prototype aggregation for personalized federated learning.',
     areas: ['Personalized federated learning', 'Gastrointestinal endoscopy', 'Prototype learning'],
     featured: true,
   },
@@ -125,13 +140,18 @@ export const publications: Publication[] = [
     shortTitle: 'FedHisto-PAST',
     title: 'FedHisto-PAST: Parameter-Efficient Stain-Aware Federated Learning for Cross-Site Lung Histopathology Classification',
     authors: ['Muhammad Muhtasim Shahriar', 'M. M. Golam Hafiz', 'Saad Aloteibi', 'Mohammad Ali Moni'],
-    status: 'Preprint',
+    status: 'Submitted',
     year: 2026,
-    publishedDate: '2026-09-25',
-    venue: 'arXiv',
-    officialUrl: 'https://arxiv.org/abs/2609.31150',
+    venue: 'Engineering Applications of Artificial Intelligence',
+    publisher: 'Elsevier',
+    preprint: {
+      id: 'arXiv:2609.31150',
+      url: 'https://arxiv.org/abs/2609.31150',
+      postedDate: '2026-09-25',
+    },
     abstract: 'Cross-site lung histopathology classification must account for stain variation, non-IID client data, missing classes, and the cost of adapting large pathology encoders. This study evaluates FedHisto-PAST v2 for three-way classification of adenocarcinoma (ACA), Normal, and squamous cell carcinoma (SCC). FedHisto-PAST v2 combines a frozen HIBOU-B foundation model with parameter-efficient adaptation, stain-conditioned paired-view prediction and feature consistency, reliability-aware prototype learning, and adaptive federated aggregation. Experiments used a five-client, non-IID, raw-data-local simulation with fixed internal evaluation, client-level analysis, component ablations, communication accounting, and a development-influenced exploratory LungHist700 cohort. All principal methods achieved near-ceiling internal performance, which limited discrimination on the fixed split. On LungHist700, FedHisto-PAST v2 achieved a Macro-F1 of 0.728560 and a balanced accuracy of 0.730454. Higher recognition of Normal and SCC was accompanied by lower ACA recall, and calibration remained imperfect. Prediction-level consistency was the only component with a clearly supported independent contribution in the external ablation analysis. Feature consistency and prototype regularization showed no conclusive independent overall gains in Macro-F1. The framework updated 1.253841% of the model parameters. The results provide exploratory cross-dataset evidence for stain-aware, parameter-efficient federation; they do not establish formal privacy, patient-level independence, prospective deployment, or clinical validation.',
     abstractSource: 'Public arXiv abstract',
+    summary: 'A parameter-efficient, stain-aware federated framework for cross-site lung histopathology classification with external exploratory evaluation.',
     areas: ['Federated learning', 'Computational pathology', 'Cross-site robustness'],
     featured: false,
   },
@@ -188,6 +208,8 @@ export const publications: Publication[] = [
     status: 'Under review',
     venue: 'Machine Learning with Applications',
     publisher: 'Elsevier',
+    summary: 'Inference-time numerical business-rule guidance for more auditable synthetic tabular data release.',
+    contribution: 'Led the guidance method, ablation design, constraint-validity evaluation, external validation, and first-author manuscript drafting.',
     areas: ['Synthetic tabular data', 'Numerical rule guidance', 'Auditable AI'],
     featured: false,
     metadataOnly: true,
@@ -197,14 +219,19 @@ export const publications: Publication[] = [
     shortTitle: 'Prerequisite-Aware Learning Paths',
     title: 'Reliable Prerequisite-Aware Learning Path Recommendation under Uncertain Knowledge Structures: Long-Horizon Evaluation and Cross-Dataset Validation',
     authors: ['M.M. Golam Hafiz', 'A. K. M. Shahriar Emtiaz', 'Safia Akter Simi', 'Md. Rakibul Islam', 'M. F. Mridha'],
-    status: 'Preprint',
+    status: 'Under review',
     year: 2026,
-    publishedDate: '2026-11-06',
     venue: 'Computers & Education: Artificial Intelligence',
     publisher: 'Elsevier',
-    officialUrl: 'https://arxiv.org/abs/2611.09345',
+    preprint: {
+      id: 'arXiv:2611.09345',
+      url: 'https://arxiv.org/abs/2611.09345',
+      postedDate: '2026-11-06',
+    },
     abstract: 'Learning-path recommendation often depends on knowledge and prerequisite structures whose reliability is uncertain, while high accuracy in predicting the next resource does not necessarily establish reliable long-horizon path behaviour. This study develops a reliability-oriented prerequisite-aware framework that jointly examines immediate next-resource ranking, uncertain prerequisite structures, hard, soft and hybrid constraint semantics, graph robustness, and autoregressive path generation under course-level confirmatory evaluation and independent cross-dataset validation. Development used 3,187 MOOCCubeX courses, followed by a frozen confirmatory evaluation on 541 held-out courses and 37,747 transitions. The primary MOOCCubeX task is structural and course-prefix-conditioned rather than learner-personalised. Junyi provides independent structure-/hierarchy-aware external validation, uses hierarchy metadata rather than an explicit prerequisite graph and is not a zero-shot transfer setting. On the frozen MOOCCubeX evaluation, XGBoost pairwise was the strongest observed immediate ranker, with mean reciprocal rank (MRR) of 0.9048, whereas the proposed prerequisite-aware graph model achieved 0.7707. In the controlled graph-variant development ablation, the no-graph condition produced the strongest immediate ranking result, and immediate prediction showed strong dependence on permitted title/path-similarity information. Autoregressive evaluation exposed path properties not captured by one-step ranking. On Junyi, Markov achieved the strongest observed MRR of 0.4453, compared with 0.3954 for the proposed graph model, with metric-specific differences across ranking measures. Overall, immediate predictive accuracy, prerequisite-structure reliability, and long-horizon path quality should be treated as complementary rather than interchangeable evaluation dimensions in educational recommendation.',
     abstractSource: 'Public arXiv abstract',
+    summary: 'A reliability-oriented evaluation of learning-path recommendation under uncertain prerequisite structures, long horizons, and cross-dataset validation.',
+    contribution: 'Led long-horizon evaluation, prerequisite-graph perturbation analysis, and independent cross-dataset validation.',
     areas: ['Structured learning', 'Learning path recommendation', 'Cross-dataset validation'],
     featured: false,
   },
@@ -213,16 +240,35 @@ export const publications: Publication[] = [
     shortTitle: 'DiffusionRef-IMU',
     title: 'DiffusionRef-IMU: Guide-Anchored Residual Diffusion for Cross-Location Inertial Measurement Unit Translation',
     authors: ['M.M. Golam Hafiz', 'Safia Akter Simi', 'Md. Rakibul Islam', 'M. F. Mridha'],
-    status: 'Preprint',
+    status: 'Under review',
     year: 2026,
-    publishedDate: '2026-11-06',
     venue: 'Results in Engineering',
     publisher: 'Elsevier',
-    officialUrl: 'https://arxiv.org/abs/2611.09323',
+    preprint: {
+      id: 'arXiv:2611.09323',
+      url: 'https://arxiv.org/abs/2611.09323',
+      postedDate: '2026-11-06',
+    },
     abstract: 'Cross-location variation in wearable inertial measurement unit (IMU) signals complicates learning when measurements from a desired target body location are unavailable. This study proposes DiffusionRef-IMU, a two-stage cross-location translation framework in which a deterministic Direct network first estimates the target signal and a guide-anchored residual diffusion model refines only the remaining target discrepancy. The evaluation comprises five subject-disjoint activity-location composition-held-out folds, capacity-matched deterministic and flow-based residual baselines, source-only activity conditioning, computational ablation, and true zero-shot evaluation on two independent datasets. DiffusionRef-IMU with 16-step deterministic DDIM achieved a mean nRMSE of 0.087538 ± 0.004922, compared with 0.090262 for Direct, 0.088847 for deterministic residual refinement, and 0.088417 for eight-step CompFlow, and outperformed each baseline in all five folds. Four-step DDIM retained a mean nRMSE of 0.087820 at 47.62 ms per window, providing a favourable quality-computation trade-off. Replacing ground-truth activity conditioning with a source-only activity predictor (macro-F1 0.8473) increased 16-step DiffusionRef nRMSE only to 0.088190. True zero-shot evaluation produced mixed results: DiffusionRef was marginally favourable on Grouvel2025 but remained worse than Direct on Saldaña2025. Overall, guide-anchored residual diffusion improves controlled cross-location reconstruction while revealing clear limits in zero-shot external transfer.',
     abstractSource: 'Public arXiv abstract',
+    summary: 'A guide-anchored residual diffusion framework for translating wearable IMU signals across body locations and testing external transfer limits.',
+    contribution: 'Developed the guide-anchored residual diffusion framework and led reconstruction, activity-recognition, and cross-dataset evaluation.',
     areas: ['Diffusion models', 'IMU translation', 'Domain generalization'],
     featured: false,
+  },
+  {
+    id: 'vm-unet-medical-segmentation',
+    shortTitle: 'VM-UNet VSS Depth Study',
+    title: 'Isolating the Effects of VSS Depth Reduction and Residual Vision Mamba Refinement in VM-UNet for Medical Image Segmentation',
+    authors: ['M.M. Golam Hafiz', 'Mahmud Al Ashiq', 'Pranto Biswas', 'Md. Rakibul Islam', 'M. F. Mridha'],
+    status: 'Submitted',
+    venue: 'Array',
+    publisher: 'Elsevier',
+    summary: 'A controlled study of VSS depth reduction and residual Vision Mamba refinement across medical image segmentation datasets.',
+    contribution: 'Led the controlled architecture study, multi-dataset ablations, robustness analysis, and first-author manuscript drafting.',
+    areas: ['Medical image segmentation', 'Vision Mamba', 'Architecture ablation'],
+    featured: false,
+    metadataOnly: true,
   },
 ];
 

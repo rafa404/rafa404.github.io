@@ -14,8 +14,9 @@ Fonts are self-hosted through Fontsource. The site contains no analytics, tracki
 
 ## Content
 
-- Publications are grouped as published, in press, preprint, or under review.
-- Detail pages include abstracts, publication information, and official links where available.
+- Publications are grouped by lifecycle status: published, in press, under review, or submitted.
+- Public preprints are tracked separately from lifecycle status and linked from the relevant record.
+- Detail pages pair concise research summaries with author-approved abstracts and contribution notes where available.
 - Architecture figures are displayed from the original supplied assets with responsive AVIF/WebP delivery.
 
 ## Local development

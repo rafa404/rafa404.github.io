@@ -4,7 +4,7 @@ import PublicationCard from '../components/PublicationCard.astro';
 import { site, experience, education, expertise } from '../data/site';
 import { publications } from '../data/publications';
 
-const statusOrder = { Published: 0, 'In press': 1, 'Under review': 2, Preprint: 3, Accepted: 4 } as const;
+const statusOrder = { Published: 0, 'In press': 1, 'Under review': 2, Submitted: 3 } as const;
 const publicResearch = [...publications].sort((a, b) => statusOrder[a.status] - statusOrder[b.status]);
 ---
 
@@ -66,7 +66,7 @@ const publicResearch = [...publications].sort((a, b) => statusOrder[a.status] - 
 
   <section class="section section-rule" aria-labelledby="cv-publications-title">
     <div class="shell">
-      <div class="section-heading"><h2 id="cv-publications-title">Publications</h2><p>Journal articles, conference papers, preprints, and work currently in peer review.</p></div>
+      <div class="section-heading"><h2 id="cv-publications-title">Publications</h2><p>Journal articles, conference papers, and current manuscripts, with public preprints linked where available.</p></div>
       <div class="publication-list">
         {publicResearch.map((publication, index) => <PublicationCard publication={publication} index={index} />)}
       </div>

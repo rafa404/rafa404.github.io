@@ -6,10 +6,8 @@ import headshot from '../assets/profile/mm-golam-hafiz-avatar.png';
 
 const path = Astro.url.pathname;
 const links = [
-  { href: path === '/' ? '#research' : '/#research', label: 'Research', section: 'research' },
-  { href: path === '/' ? '#publications' : '/#publications', label: 'Publications', section: 'publications' },
-  { href: path === '/' ? '#systems' : '/#systems', label: 'Systems', section: 'systems' },
-  { href: path === '/' ? '#experience' : '/#experience', label: 'Experience', section: 'experience' },
+  { href: '/research/', label: 'Research', section: 'research' },
+  { href: '/publications/', label: 'Publications', section: 'publications' },
 ];
 ---
 
@@ -33,7 +31,7 @@ const links = [
     <nav aria-label="Primary navigation">
       <ul class="nav-list">
         {links.map((link) => (
-          <li><a href={link.href} data-section-link={link.section} aria-current={path.startsWith(`/${link.section}`) ? 'page' : undefined}>{link.label}</a></li>
+          <li><a href={link.href} aria-current={path.startsWith(`/${link.section}`) ? 'page' : undefined}>{link.label}</a></li>
         ))}
         <li><a href={site.cv} target="_blank" rel="noopener noreferrer">CV</a></li>
         <li>
@@ -45,25 +43,3 @@ const links = [
     </nav>
   </div>
 </header>
-
-{path === '/' && (
-  <script>
-    const sectionLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-section-link]'));
-    const sections = sectionLinks
-      .map((link) => document.getElementById(link.dataset.sectionLink ?? ''))
-      .filter((section): section is HTMLElement => section instanceof HTMLElement);
-
-    const observer = new IntersectionObserver((entries) => {
-      const active = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (!active) return;
-      sectionLinks.forEach((link) => {
-        if (link.dataset.sectionLink === active.target.id) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      });
-    }, { rootMargin: '-18% 0px -68% 0px', threshold: [0, 0.15, 0.4] });
-
-    sections.forEach((section) => observer.observe(section));
-  </script>
-)}

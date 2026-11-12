@@ -28,7 +28,7 @@ const graph = {
   datePublished: publication.publishedDate ?? (publication.year ? String(publication.year) : undefined),
   publisher: publication.publisher ? { '@type': 'Organization', name: publication.publisher } : undefined,
   isPartOf: publication.venue,
-  sameAs: publication.officialUrl,
+  sameAs: publication.officialUrl ?? publication.preprint?.url,
   identifier: publication.doi ? `https://doi.org/${publication.doi}` : undefined,
   keywords: publication.areas.join(', '),
 };
@@ -51,6 +51,7 @@ const article = {
     <div class="shell">
       <div class="detail-meta">
         <span class:list={['status', publication.status.toLowerCase().replaceAll(' ', '-')]}>{publication.status}</span>
+        {publication.preprint && <span class="availability mono">Public preprint</span>}
         {publication.rankingLabel && publication.rankingUrl && (
           <a class="journal-rank" href={publication.rankingUrl} target="_blank" rel="noopener noreferrer" aria-label={`${publication.rankingLabel}, ${publication.rankingSource}`}>
             {publication.rankingLabel} <span>· {publication.rankingSource}</span>
@@ -70,9 +71,24 @@ const article = {
 
   <section class="section">
     <div class="shell detail-grid">
-      <article class="prose">
-        <h2>Abstract</h2>
-        <p>{publication.abstract}</p>
+      <article class="prose publication-prose">
+        {publication.summary ? (
+          <>
+            <h2>Research summary</h2>
+            <p class="detail-summary">{publication.summary}</p>
+          </>
+        ) : (
+          <h2>Abstract</h2>
+        )}
+        {publication.contribution && <p class="detail-contribution"><strong>My contribution</strong>{publication.contribution}</p>}
+        {publication.summary && publication.abstract ? (
+          <details class="abstract-disclosure detail-abstract">
+            <summary>Read full abstract</summary>
+            <p>{publication.abstract}</p>
+          </details>
+        ) : (
+          publication.abstract && <p>{publication.abstract}</p>
+        )}
       </article>
       <aside aria-label="Publication details">
         <dl class="detail-aside">
@@ -83,10 +99,12 @@ const article = {
           {publication.pages && <div class="aside-row"><dt>Pages / article</dt><dd>{publication.pages}</dd></div>}
           {publication.doi && <div class="aside-row"><dt>DOI</dt><dd class="mono">{publication.doi}</dd></div>}
           {publication.rankingLabel && <div class="aside-row"><dt>Journal rank</dt><dd>{publication.rankingLabel} ({publication.rankingSource})</dd></div>}
+          {publication.preprint && <div class="aside-row"><dt>Public preprint</dt><dd class="mono">{publication.preprint.id}</dd></div>}
           <div class="aside-row"><dt>Research areas</dt><dd>{publication.areas.join(', ')}</dd></div>
         </dl>
         <div class="detail-links">
           {publication.officialUrl && <a href={publication.officialUrl} target="_blank" rel="noopener noreferrer">View publication</a>}
+          {publication.preprint && <a href={publication.preprint.url} target="_blank" rel="noopener noreferrer">Read public preprint</a>}
           {publication.doi && <a href={`https://doi.org/${publication.doi}`} target="_blank" rel="noopener noreferrer">Resolve DOI</a>}
           {publication.codeUrl && <a href={publication.codeUrl} target="_blank" rel="noopener noreferrer">Open implementation</a>}
         </div>

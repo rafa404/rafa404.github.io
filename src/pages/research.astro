@@ -1,58 +1,98 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArchitectureGallery from '../components/ArchitectureGallery.astro';
+import ExternalIcon from '../components/ExternalIcon.astro';
 import { researchAreas } from '../data/site';
+import { publications } from '../data/publications';
+
+const contributionOrder = [
+  'swin-mseg-pro-array',
+  '2026-elsevier-fedpaxa-net',
+  '2026-icpr-fed-ccg-osteosarcoma',
+  'prerequisite-aware-learning-path-recommendation',
+  'diffusionref-imu',
+  'diffbiz-guard-synthetic-tabular',
+  'vm-unet-medical-segmentation',
+];
+const contributionPapers = contributionOrder
+  .map((id) => publications.find((publication) => publication.id === id))
+  .filter((publication) => publication !== undefined);
 ---
 
 <BaseLayout
-  title="Research Programme | M.M. Golam Hafiz"
-  description="Research agenda spanning medical image analysis, federated learning, uncertainty quantification, selective prediction, and explainable AI."
+  title="Research Contributions | M.M. Golam Hafiz"
+  description="Research contributions by M.M. Golam Hafiz in trustworthy medical AI, federated learning, uncertainty-aware prediction, and robust cross-dataset evaluation."
 >
-  <header class="page-hero">
-    <div class="shell">
-      <h1>Research</h1>
-      <p>Evidence-led learning systems for distributed medical data, uncertain predictions, and inspectable model behaviour.</p>
+  <header class="page-hero research-page-hero">
+    <div class="shell research-hero-grid">
+      <div>
+        <p class="page-kicker mono">Research dossier</p>
+        <h1>Research, by contribution.</h1>
+      </div>
+      <div>
+        <p>I build and evaluate learning systems for settings where data are distributed, labels or boundaries are uncertain, and performance must hold beyond one development dataset.</p>
+        <ul class="research-theme-list" aria-label="Research themes">
+          {researchAreas.map((area) => <li>{area.title}</li>)}
+        </ul>
+      </div>
     </div>
   </header>
 
-  <section class="section" aria-labelledby="agenda-title">
+  <section class="section contribution-section" aria-labelledby="contributions-title">
     <div class="shell">
-      <div class="section-heading">
-        <h2 id="agenda-title">Current Research</h2>
-        <p>My work connects medical imaging, federated learning, uncertainty-aware prediction, and robustness across clinical sites.</p>
+      <div class="dossier-heading compact">
+        <div>
+          <p class="section-marker mono">Selected contributions</p>
+          <h2 id="contributions-title">What I worked on.</h2>
+        </div>
+        <p>Each entry pairs the research question with my role. Start with the short summary, then expand the abstract for more detail.</p>
       </div>
-      <div class="area-grid">
-        {researchAreas.map((area) => (
-          <article class="area-item">
-            <h3>{area.title}</h3>
-            <p>{area.description}</p>
+
+      <div class="contribution-list">
+        {contributionPapers.map((publication) => (
+          <article class="contribution-entry">
+            <div class="contribution-meta">
+              <span class:list={['status', publication.status.toLowerCase().replaceAll(' ', '-')]}>{publication.status}</span>
+              {publication.preprint && <span class="availability mono">Public preprint</span>}
+              <span>{publication.venue}</span>
+            </div>
+            <div class="contribution-body">
+              <h3>{publication.metadataOnly ? publication.title : <a href={`/publications/${publication.id}/`}>{publication.title}</a>}</h3>
+              {publication.contribution && (
+                <p class="contribution-note"><strong>My contribution</strong>{publication.contribution}</p>
+              )}
+              {publication.summary && <p class="research-summary">{publication.summary}</p>}
+              <div class="contribution-actions">
+                {!publication.metadataOnly && <a href={`/publications/${publication.id}/`}>Paper details</a>}
+                {publication.preprint && <a href={publication.preprint.url} target="_blank" rel="noopener noreferrer">Open arXiv <ExternalIcon /></a>}
+                {publication.codeUrl && <a href={publication.codeUrl} target="_blank" rel="noopener noreferrer">Code <ExternalIcon /></a>}
+              </div>
+              {publication.abstract && (
+                <details class="abstract-disclosure">
+                  <summary>Read abstract</summary>
+                  <p>{publication.abstract}</p>
+                </details>
+              )}
+            </div>
           </article>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section section-rule" aria-labelledby="method-title">
-    <div class="shell detail-grid">
-      <div class="prose">
-        <h2 id="method-title">Method</h2>
-        <p>I evaluate models with controlled comparisons, held-out testing, ablation studies, cross-dataset experiments, calibration analysis, and detailed error analysis.</p>
-      </div>
-      <dl class="detail-aside">
-        <div class="aside-row"><dt>Clinical domains</dt><dd>Histopathology, MRI, gastrointestinal endoscopy</dd></div>
-        <div class="aside-row"><dt>Learning settings</dt><dd>Centralized, federated, graph-guided, personalized</dd></div>
-        <div class="aside-row"><dt>Reliability tools</dt><dd>Calibration, uncertainty maps, error analysis, explanation views</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="section section-rule" aria-labelledby="plates-title">
+  <section class="section architecture-section" aria-labelledby="plates-title">
     <div class="shell">
-      <div class="section-heading">
-        <h2 id="plates-title">Architecture Index</h2>
-        <p>Explore model diagrams for selected systems and publications.</p>
-      </div>
-      <ArchitectureGallery />
+      <details class="architecture-disclosure">
+        <summary>
+          <span>
+            <span class="section-marker mono">Architecture index</span>
+            <strong id="plates-title">Original research figures</strong>
+          </span>
+          <span>Open gallery</span>
+        </summary>
+        <p class="architecture-intro">Model diagrams from published and accepted research, available to inspect at full size.</p>
+        <ArchitectureGallery />
+      </details>
     </div>
   </section>
 </BaseLayout>

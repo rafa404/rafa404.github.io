@@ -28,6 +28,7 @@ test('Swin-MSEG-Pro is selected and exposes its verified publisher record', asyn
   await page.goto('/');
   const selected = page.locator('#publications');
   await expect(selected.getByRole('link', { name: /Swin-MSEG-Pro: Uncertainty-aware boundary-focused/i })).toBeVisible();
+  await expect(selected.getByText('My contribution', { exact: true }).first()).toBeVisible();
 
   await page.goto('/publications/swin-mseg-pro-array/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Swin-MSEG-Pro');
@@ -36,7 +37,7 @@ test('Swin-MSEG-Pro is selected and exposes its verified publisher record', asyn
   await expect(page.getByRole('link', { name: 'View publication' })).toHaveAttribute('href', /sciencedirect\.com\/science\/article\/pii\/S2590005626005886/);
 });
 
-test('author-confirmed conference records are presented as in press without fabricated DOI metadata', async ({ page }) => {
+test('author-confirmed conference records remain in press without fabricated DOI metadata', async ({ page }) => {
   await page.goto('/publications/');
   await page.getByRole('button', { name: /In press 4/i }).click();
   const ledger = page.locator('#publication-records');
@@ -46,50 +47,38 @@ test('author-confirmed conference records are presented as in press without fabr
   await expect(page).toHaveURL(/status=in-press/);
 });
 
-test('FedHisto-PAST exposes the author-approved public arXiv record', async ({ page }) => {
-  await page.goto('/publications/fedhisto-past-arxiv-2026/');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('FedHisto-PAST');
-  await expect(page.getByText('Preprint', { exact: true }).first()).toBeVisible();
-  await expect(page.getByRole('link', { name: 'View publication' })).toHaveAttribute('href', 'https://arxiv.org/abs/2609.31150');
-});
-
-test('new public preprints expose verified arXiv records and detail pages', async ({ page }) => {
-  const preprints = [
-    {
-      route: '/publications/prerequisite-aware-learning-path-recommendation/',
-      title: 'Reliable Prerequisite-Aware Learning Path Recommendation',
-      url: 'https://arxiv.org/abs/2611.09345',
-    },
-    {
-      route: '/publications/diffusionref-imu/',
-      title: 'DiffusionRef-IMU',
-      url: 'https://arxiv.org/abs/2611.09323',
-    },
-  ];
-
-  await page.goto('/publications/?status=preprint');
+test('three public preprints keep their journal lifecycle status', async ({ page }) => {
+  await page.goto('/publications/?status=public-preprint');
   const visiblePreprints = page.locator('[data-publication-record]:visible');
   await expect(visiblePreprints).toHaveCount(3);
+  await expect(visiblePreprints.locator('.status.submitted')).toHaveCount(1);
+  await expect(visiblePreprints.locator('.status.under-review')).toHaveCount(2);
 
-  for (const preprint of preprints) {
-    await page.goto(preprint.route);
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(preprint.title);
-    await expect(page.getByText('Preprint', { exact: true }).first()).toBeVisible();
-    await expect(page.getByRole('link', { name: 'View publication' })).toHaveAttribute('href', preprint.url);
+  const records = [
+    { route: '/publications/fedhisto-past-arxiv-2026/', status: 'Submitted', url: 'https://arxiv.org/abs/2609.31150' },
+    { route: '/publications/prerequisite-aware-learning-path-recommendation/', status: 'Under review', url: 'https://arxiv.org/abs/2611.09345' },
+    { route: '/publications/diffusionref-imu/', status: 'Under review', url: 'https://arxiv.org/abs/2611.09323' },
+  ];
+  for (const record of records) {
+    await page.goto(record.route);
+    await expect(page.getByText(record.status, { exact: true }).first()).toBeVisible();
+    await expect(page.getByText('Public preprint', { exact: true }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Read public preprint' })).toHaveAttribute('href', record.url);
   }
 });
 
-test('homepage exposes the restored research system and supplied portrait', async ({ page }) => {
+test('homepage exposes the portrait, profile links, and a compact structure', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Swin-MSEG-Pro', exact: true })).toBeVisible();
   const avatar = page.locator('.wordmark-avatar img');
   await expect(avatar).toBeVisible();
   await expect.poll(() => avatar.evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/mm-golam-hafiz-avatar.png');
-  await expect(page.locator('.home-portrait figcaption')).toHaveCount(0);
+  await expect(page.locator('.profile-portrait img')).toBeVisible();
+  await expect(page.getByRole('link', { name: /ResearchGate/i }).first()).toHaveAttribute('href', /researchgate\.net\/profile\/Mm-Hafiz/);
+  await expect(page.locator('.architecture-gallery')).toHaveCount(0);
 });
 
-test('CV links open the public PDF in a new tab', async ({ page, request }) => {
+test('CV links open the public three-page PDF in a new tab', async ({ page, request }) => {
   await page.goto('/');
   const headerCv = page.getByRole('link', { name: 'CV', exact: true });
   const homeCv = page.getByRole('link', { name: 'Open CV (PDF)', exact: true });
@@ -98,7 +87,6 @@ test('CV links open the public PDF in a new tab', async ({ page, request }) => {
     await expect(link).toHaveAttribute('target', '_blank');
     await expect(link).toHaveAttribute('rel', /noopener/);
   }
-
   const response = await request.get('/documents/mm-golam-hafiz-academic-cv.pdf');
   expect(response.status()).toBe(200);
   expect(response.headers()['content-type']).toContain('application/pdf');
@@ -107,20 +95,11 @@ test('CV links open the public PDF in a new tab', async ({ page, request }) => {
   expect(body.byteLength).toBeGreaterThan(100_000);
 });
 
-test('homepage sections reveal as they enter the viewport', async ({ page }) => {
-  await page.goto('/');
-  const publicationIntro = page.locator('#publications .section-intro');
-  await publicationIntro.scrollIntoViewIfNeeded();
-  await expect(publicationIntro).toHaveClass(/is-revealed/);
-  await expect.poll(() => publicationIntro.evaluate((element) => getComputedStyle(element).opacity)).toBe('1');
-});
-
-test('architecture plates share one visual stage and open an accessible dialog', async ({ page }) => {
-  await page.goto('/');
+test('architecture figures stay in the research gallery and open an accessible dialog', async ({ page }) => {
+  await page.goto('/research/');
+  await page.locator('.architecture-disclosure > summary').click();
   const stages = page.locator('.figure-expand');
   await expect(stages).toHaveCount(4);
-  const heights = await stages.evaluateAll((elements) => elements.map((element) => element.getBoundingClientRect().height));
-  expect(Math.max(...heights) - Math.min(...heights)).toBeLessThan(2);
   await stages.last().click();
   const dialog = page.getByRole('dialog', { name: /Swin-UNet nuclei segmentation pipeline/i });
   await expect(dialog).toBeVisible();
@@ -128,21 +107,24 @@ test('architecture plates share one visual stage and open an accessible dialog',
   await expect(dialog).not.toBeVisible();
 });
 
-test('author-approved under-review metadata is public while confidential manuscripts stay private', async ({ page }) => {
-  const reviewRecords = ['DiffBiz-Guard'];
-  const privateRecords = ['Learning When to Verify', 'VM-UNet', 'Submitted manuscript'];
-
+test('review-stage metadata is public while confidential content stays absent', async ({ page }) => {
   await page.goto('/publications/?status=under-review');
-  const visibleReviewRecords = page.locator('[data-publication-record]:visible');
-  await expect(visibleReviewRecords).toHaveCount(1);
-  for (const reviewRecord of reviewRecords) {
-    await expect(visibleReviewRecords.getByText(reviewRecord, { exact: false })).toBeVisible();
+  let visible = page.locator('[data-publication-record]:visible');
+  await expect(visible).toHaveCount(3);
+  for (const title of ['DiffBiz-Guard', 'Prerequisite-Aware', 'DiffusionRef-IMU']) {
+    await expect(visible.getByText(title, { exact: false }).first()).toBeVisible();
   }
-  await expect(visibleReviewRecords.getByRole('link', { name: 'Read details' })).toHaveCount(0);
+
+  await page.goto('/publications/?status=submitted');
+  visible = page.locator('[data-publication-record]:visible');
+  await expect(visible).toHaveCount(2);
+  await expect(visible.getByText('FedHisto-PAST', { exact: false }).first()).toBeVisible();
+  await expect(visible.getByText('VM-UNet', { exact: false }).first()).toBeVisible();
 
   for (const route of routes) {
     await page.goto(route);
     const body = await page.locator('body').innerText();
-    for (const privateRecord of privateRecords) expect(body).not.toContain(privateRecord);
+    expect(body).not.toContain('Learning When to Verify');
+    expect(body).not.toContain('reviewer comments');
   }
 });
