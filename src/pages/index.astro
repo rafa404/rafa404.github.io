@@ -109,7 +109,7 @@ const graph = {
       <div class="current-work-intro">
         <p class="section-marker mono">Current manuscripts</p>
         <h2 id="current-work-title">Under review and submitted.</h2>
-        <p>Three current manuscripts are also available as open arXiv preprints.</p>
+        <p>Open versions and public submission records are linked where available.</p>
       </div>
       <div class="current-work-list">
         {currentWork.map((publication) => (
@@ -119,10 +119,20 @@ const graph = {
               {publication.preprint && <span class="availability mono">Public preprint</span>}
             </div>
             <div>
-              <h3>{publication.metadataOnly ? publication.shortTitle : <a href={`/publications/${publication.id}/`}>{publication.shortTitle}</a>}</h3>
+              <h3>
+                {publication.metadataOnly ? (
+                  publication.officialUrl
+                    ? <a href={publication.officialUrl} target="_blank" rel="noopener noreferrer">{publication.shortTitle}</a>
+                    : publication.shortTitle
+                ) : <a href={`/publications/${publication.id}/`}>{publication.shortTitle}</a>}
+              </h3>
               <p>{publication.venue}</p>
             </div>
-            {publication.preprint && <a class="row-link" href={publication.preprint.url} target="_blank" rel="noopener noreferrer">arXiv <ExternalIcon /></a>}
+            {publication.preprint ? (
+              <a class="row-link" href={publication.preprint.url} target="_blank" rel="noopener noreferrer">arXiv <ExternalIcon /></a>
+            ) : publication.metadataOnly && publication.officialUrl ? (
+              <a class="row-link" href={publication.officialUrl} target="_blank" rel="noopener noreferrer">OpenReview <ExternalIcon /></a>
+            ) : null}
           </article>
         ))}
       </div>

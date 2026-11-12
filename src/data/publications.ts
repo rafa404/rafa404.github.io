@@ -257,6 +257,18 @@ export const publications: Publication[] = [
     featured: false,
   },
   {
+    id: 'learning-when-to-verify-polyp-segmentation',
+    shortTitle: 'Learning When to Verify',
+    title: 'Learning When to Verify: Verification-Gain Routing for Compute-Budgeted Cross-Architecture Polyp Segmentation under Domain Shift',
+    authors: ['M.M. Golam Hafiz', 'Safia Akter Simi', 'M. F. Mridha'],
+    status: 'Under review',
+    venue: 'Transactions on Machine Learning Research (TMLR)',
+    officialUrl: 'https://openreview.net/forum?id=ZVPqkmgsas',
+    areas: ['Polyp segmentation', 'Adaptive verification', 'Domain shift'],
+    featured: false,
+    metadataOnly: true,
+  },
+  {
     id: 'vm-unet-medical-segmentation',
     shortTitle: 'VM-UNet VSS Depth Study',
     title: 'Isolating the Effects of VSS Depth Reduction and Residual Vision Mamba Refinement in VM-UNet for Medical Image Segmentation',

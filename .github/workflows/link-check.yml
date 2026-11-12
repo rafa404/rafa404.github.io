@@ -28,5 +28,6 @@ jobs:
             --exclude '^https://scholar\.google\.com/'
             --exclude '^https://(www\.)?linkedin\.com/'
             --exclude '^https://(www\.)?researchgate\.net/'
+            --exclude '^https://openreview\.net/'
             'https://rafa404.github.io'
           fail: true

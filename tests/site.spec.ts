@@ -110,10 +110,13 @@ test('architecture figures stay in the research gallery and open an accessible d
 test('review-stage metadata is public while confidential content stays absent', async ({ page }) => {
   await page.goto('/publications/?status=under-review');
   let visible = page.locator('[data-publication-record]:visible');
-  await expect(visible).toHaveCount(3);
-  for (const title of ['DiffBiz-Guard', 'Prerequisite-Aware', 'DiffusionRef-IMU']) {
+  await expect(visible).toHaveCount(4);
+  for (const title of ['DiffBiz-Guard', 'Prerequisite-Aware', 'DiffusionRef-IMU', 'Learning When to Verify']) {
     await expect(visible.getByText(title, { exact: false }).first()).toBeVisible();
   }
+  const openReviewLink = visible.getByRole('link', { name: 'OpenReview', exact: true });
+  await expect(openReviewLink).toHaveAttribute('href', 'https://openreview.net/forum?id=ZVPqkmgsas');
+  await expect(openReviewLink).toHaveAttribute('target', '_blank');
 
   await page.goto('/publications/?status=submitted');
   visible = page.locator('[data-publication-record]:visible');
@@ -124,7 +127,14 @@ test('review-stage metadata is public while confidential content stays absent', 
   for (const route of routes) {
     await page.goto(route);
     const body = await page.locator('body').innerText();
-    expect(body).not.toContain('Learning When to Verify');
     expect(body).not.toContain('reviewer comments');
   }
+});
+
+test('homepage links the TMLR submission to its public OpenReview forum', async ({ page }) => {
+  await page.goto('/');
+  const currentWork = page.locator('.current-work-section');
+  await expect(currentWork.getByText('Learning When to Verify', { exact: true })).toBeVisible();
+  await expect(currentWork.getByText('Transactions on Machine Learning Research (TMLR)', { exact: true })).toBeVisible();
+  await expect(currentWork.getByRole('link', { name: /OpenReview/i })).toHaveAttribute('href', 'https://openreview.net/forum?id=ZVPqkmgsas');
 });
