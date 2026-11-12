@@ -6,8 +6,8 @@ import { publications, type PublicationStatus } from '../../data/publications';
 const statusOrder: Record<PublicationStatus, number> = {
   Published: 0,
   'In press': 1,
-  'Under review': 2,
-  Preprint: 3,
+  Preprint: 2,
+  'Under review': 3,
   Accepted: 4,
 };
 const records = [...publications].sort((a, b) => statusOrder[a.status] - statusOrder[b.status]);

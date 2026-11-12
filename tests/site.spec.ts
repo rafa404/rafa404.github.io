@@ -53,6 +53,32 @@ test('FedHisto-PAST exposes the author-approved public arXiv record', async ({ p
   await expect(page.getByRole('link', { name: 'View publication' })).toHaveAttribute('href', 'https://arxiv.org/abs/2609.31150');
 });
 
+test('new public preprints expose verified arXiv records and detail pages', async ({ page }) => {
+  const preprints = [
+    {
+      route: '/publications/prerequisite-aware-learning-path-recommendation/',
+      title: 'Reliable Prerequisite-Aware Learning Path Recommendation',
+      url: 'https://arxiv.org/abs/2611.09345',
+    },
+    {
+      route: '/publications/diffusionref-imu/',
+      title: 'DiffusionRef-IMU',
+      url: 'https://arxiv.org/abs/2611.09323',
+    },
+  ];
+
+  await page.goto('/publications/?status=preprint');
+  const visiblePreprints = page.locator('[data-publication-record]:visible');
+  await expect(visiblePreprints).toHaveCount(3);
+
+  for (const preprint of preprints) {
+    await page.goto(preprint.route);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(preprint.title);
+    await expect(page.getByText('Preprint', { exact: true }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: 'View publication' })).toHaveAttribute('href', preprint.url);
+  }
+});
+
 test('homepage exposes the restored research system and supplied portrait', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Swin-MSEG-Pro', exact: true })).toBeVisible();
@@ -103,16 +129,12 @@ test('architecture plates share one visual stage and open an accessible dialog',
 });
 
 test('author-approved under-review metadata is public while confidential manuscripts stay private', async ({ page }) => {
-  const reviewRecords = [
-    'DiffBiz-Guard',
-    'DiffusionRef-IMU',
-    'Reliable Prerequisite-Aware Learning Path Recommendation',
-  ];
+  const reviewRecords = ['DiffBiz-Guard'];
   const privateRecords = ['Learning When to Verify', 'VM-UNet', 'Submitted manuscript'];
 
   await page.goto('/publications/?status=under-review');
   const visibleReviewRecords = page.locator('[data-publication-record]:visible');
-  await expect(visibleReviewRecords).toHaveCount(3);
+  await expect(visibleReviewRecords).toHaveCount(1);
   for (const reviewRecord of reviewRecords) {
     await expect(visibleReviewRecords.getByText(reviewRecord, { exact: false })).toBeVisible();
   }

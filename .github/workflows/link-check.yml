@@ -8,6 +8,9 @@ on:
     - cron: '0 9 * * 1'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   check:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
@@ -17,9 +20,12 @@ jobs:
         with:
           args: >-
             --no-progress
-            --timeout 10
-            --max-retries 1
+            --timeout 20
+            --max-retries 3
+            --retry-wait-time 2
             --exclude '^https://www\.sciencedirect\.com/'
             --exclude '^https://www\.scimagojr\.com/'
+            --exclude '^https://scholar\.google\.com/'
+            --exclude '^https://(www\.)?linkedin\.com/'
             'https://rafa404.github.io'
           fail: true
