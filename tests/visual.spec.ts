@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 
 const routes = [
   { path: '/', name: 'home' },
+  { path: '/profile/', name: 'profile' },
   { path: '/research/', name: 'research' },
   { path: '/publications/', name: 'publications-index' },
   { path: '/publications/2026-icpr-fed-ccg-osteosarcoma/', name: 'publication' },
@@ -19,7 +20,20 @@ for (const route of routes) {
     await page.evaluate(async () => {
       await document.fonts.ready;
     });
+    await page.evaluate(async () => {
+      const step = Math.max(300, Math.floor(window.innerHeight * 0.72));
+      for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
+        window.scrollTo(0, y);
+        await new Promise((resolve) => window.setTimeout(resolve, 35));
+      }
+    });
     await page.waitForFunction(() => Array.from(document.images).every((image) => image.complete), undefined, { timeout: 30_000 });
+    await page.locator('img').evaluateAll(async (images) => {
+      await Promise.all(images.map(async (image) => {
+        const element = image as HTMLImageElement;
+        if (element.decode) await element.decode().catch(() => undefined);
+      }));
+    });
     const failedImages = await page.locator('img').evaluateAll((images) => images
       .map((image) => image as HTMLImageElement)
       .filter((image) => image.naturalWidth === 0)
@@ -27,14 +41,13 @@ for (const route of routes) {
     expect(failedImages).toEqual([]);
     await expect(page.locator('h1')).toBeVisible();
     await page.evaluate(async () => {
-      const step = Math.max(300, Math.floor(window.innerHeight * 0.72));
-      for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
-        window.scrollTo(0, y);
-        await new Promise((resolve) => window.setTimeout(resolve, 35));
-      }
       document.documentElement.style.scrollBehavior = 'auto';
-      window.scrollTo(0, 0);
-      await new Promise((resolve) => window.setTimeout(resolve, 50));
+      document.body.style.scrollBehavior = 'auto';
+      if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      await new Promise((resolve) => window.setTimeout(resolve, 200));
     });
     await page.screenshot({
       path: `test-results/visual/${testInfo.project.name}-${route.name}.png`,

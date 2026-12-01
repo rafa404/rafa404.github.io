@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const routes = ['/', '/research/', '/publications/', '/cv/'];
+const routes = ['/', '/profile/', '/research/', '/publications/', '/cv/'];
 
 for (const route of routes) {
   test(`${route} renders without overflow or console errors`, async ({ page }) => {
@@ -28,10 +28,10 @@ test('Swin-MSEG-Pro is selected and exposes its verified publisher record', asyn
   await page.goto('/');
   const selected = page.locator('#publications');
   await expect(selected.getByRole('link', { name: /Swin-MSEG-Pro: Uncertainty-aware boundary-focused/i })).toBeVisible();
-  await expect(selected.getByText('My contribution', { exact: true }).first()).toBeVisible();
 
   await page.goto('/publications/swin-mseg-pro-array/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Swin-MSEG-Pro');
+  await expect(page.getByText('My contribution', { exact: true }).first()).toBeVisible();
   await expect(page.getByText('Q1', { exact: false }).first()).toBeVisible();
   await expect(page.getByText('10.1016/j.array.2026.101265', { exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'View publication' })).toHaveAttribute('href', /sciencedirect\.com\/science\/article\/pii\/S2590005626005886/);
@@ -75,7 +75,29 @@ test('homepage exposes the portrait, profile links, and a compact structure', as
   await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/mm-golam-hafiz-avatar.png');
   await expect(page.locator('.profile-portrait img')).toBeVisible();
   await expect(page.getByRole('link', { name: /ResearchGate/i }).first()).toHaveAttribute('href', /researchgate\.net\/profile\/Mm-Hafiz/);
+  await expect(page.getByRole('link', { name: 'View full profile', exact: true })).toHaveAttribute('href', '/profile/');
   await expect(page.locator('.architecture-gallery')).toHaveCount(0);
+});
+
+test('profile organizes collaborators and the original CONMEDIA presenter certificate', async ({ page, request }) => {
+  await page.goto('/profile/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Profile & collaborators.');
+
+  const dipta = page.locator('.collaborator-row').filter({ hasText: 'Dipta Justin Gomes' });
+  await expect(dipta.getByRole('link', { name: /Dipta Justin Gomes/i })).toHaveAttribute('href', 'https://sites.google.com/view/diptajgomes/home');
+  await expect(dipta.getByText('2 shared papers', { exact: true })).toBeVisible();
+
+  const certificate = page.locator('.certificate-figure img');
+  await expect(certificate).toBeVisible();
+  await expect(certificate).toHaveAttribute('src', '/certificates/conmedia-2025-presenter-certificate.jpg');
+  await expect.poll(() => certificate.evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBe(3510);
+  await expect(page.getByText('#1571204824', { exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Open Full Certificate', exact: true })).toHaveAttribute('target', '_blank');
+
+  const response = await request.get('/certificates/conmedia-2025-presenter-certificate.jpg');
+  expect(response.status()).toBe(200);
+  expect(response.headers()['content-type']).toContain('image/jpeg');
+  expect((await response.body()).byteLength).toBe(1_550_519);
 });
 
 test('CV links open the public three-page PDF in a new tab', async ({ page, request }) => {

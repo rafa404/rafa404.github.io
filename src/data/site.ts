@@ -81,3 +81,37 @@ export const expertise = [
   ['Evaluation', 'Ablation studies, cross-dataset evaluation, paired statistical testing, calibration, explainability'],
   ['Generative & diffusion modelling', 'Diffusion models, conditional diffusion, flow matching, synthetic tabular data generation, constraint-guided generation'],
 ] as const;
+
+export const collaborators = [
+  {
+    name: 'Muhammad Muhtasim Shahriar',
+    authorAliases: ['Muhammad Muhtasim Shahriar'],
+    relation: 'Frequent research collaborator',
+    focus: 'Medical imaging, federated learning, and clinical AI evaluation',
+  },
+  {
+    name: 'Prof. Dr. Muhammad Firoz Mridha',
+    authorAliases: ['M. F. Mridha', 'M.F. Mridha'],
+    relation: 'Research supervisor and collaborator',
+    focus: 'Trustworthy AI, medical image analysis, and intelligent systems',
+  },
+  {
+    name: 'Md. Rakibul Islam',
+    authorAliases: ['Md. Rakibul Islam'],
+    relation: 'Research collaborator',
+    focus: 'Medical image analysis, uncertainty, and robust evaluation',
+  },
+  {
+    name: 'Safia Akter Simi',
+    authorAliases: ['Safia Akter Simi'],
+    relation: 'Research collaborator',
+    focus: 'Diffusion modelling, structured learning, and reliable AI',
+  },
+  {
+    name: 'Dipta Justin Gomes',
+    authorAliases: ['Dipta Justin Gomes', 'Dipta Gomes'],
+    relation: 'Assistant Professor, Department of Computer Science, AIUB',
+    focus: 'Medical imaging, federated learning, and explainable AI',
+    url: 'https://sites.google.com/view/diptajgomes/home',
+  },
+] as const;

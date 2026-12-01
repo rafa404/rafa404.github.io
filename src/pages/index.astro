@@ -11,12 +11,13 @@ const selectedIds = [
   'swin-mseg-pro-array',
   '2026-elsevier-fedpaxa-net',
   '2026-icpr-fed-ccg-osteosarcoma',
-  'prerequisite-aware-learning-path-recommendation',
 ];
 const selected = selectedIds
   .map((id) => publications.find((publication) => publication.id === id))
   .filter((publication) => publication !== undefined);
-const currentWork = publications.filter((publication) => ['Under review', 'Submitted'].includes(publication.status));
+const currentWork = publications
+  .filter((publication) => ['Under review', 'Submitted'].includes(publication.status))
+  .sort((a, b) => Number(a.status === 'Submitted') - Number(b.status === 'Submitted'));
 
 const graph = {
   '@context': 'https://schema.org',
@@ -91,16 +92,19 @@ const graph = {
     <div class="shell">
       <div class="dossier-heading">
         <div>
-          <p class="section-marker mono">Selected research</p>
-          <h2 id="selected-title">Questions, methods, and my contribution.</h2>
+          <p class="section-marker mono">Selected publications</p>
+          <h2 id="selected-title">Published research, at a glance.</h2>
         </div>
-        <p>A concise view of the work most relevant to trustworthy medical AI, federated learning, and robust evaluation.</p>
+        <p>Three representative papers. The Research page explains the questions, methods, and my contribution in more detail.</p>
       </div>
 
       <div class="publication-list selected-publications">
-        {selected.map((publication, index) => <PublicationCard publication={publication} index={index} prominent />)}
+        {selected.map((publication, index) => <PublicationCard publication={publication} index={index} />)}
       </div>
-      <a class="text-link" href="/publications/">View the complete publication record</a>
+      <div class="section-links">
+        <a class="text-link" href="/research/">Read research contributions</a>
+        <a class="text-link" href="/publications/">View all publications</a>
+      </div>
     </div>
   </section>
 
@@ -143,14 +147,16 @@ const graph = {
     <div class="shell essentials-grid">
       <div>
         <p class="section-marker mono">Profile</p>
-        <h2 id="profile-title">Academic background.</h2>
+        <h2 id="profile-title">Academic profile.</h2>
       </div>
       <dl class="essentials-list">
         <div><dt>Current role</dt><dd>{experience[0].role}, {experience[0].organization}</dd></div>
         <div><dt>Education</dt><dd>{education[0].degree}, {education[0].institution}</dd></div>
-        <div><dt>Research focus</dt><dd>Medical imaging · federated learning · uncertainty · cross-site robustness</dd></div>
+        <div><dt>Collaborators</dt><dd><a href="/profile/#collaborators">Selected research collaborators</a></dd></div>
+        <div><dt>Recognition</dt><dd><a href="/profile/#recognition">CONMEDIA 2025 presenter certificate</a></dd></div>
       </dl>
       <div class="essentials-links">
+        <a class="button button-dark" href="/profile/">View full profile</a>
         <a class="button button-dark" href={site.cv} target="_blank" rel="noopener noreferrer">Open CV (PDF)</a>
         <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub <ExternalIcon /></a>
         <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <ExternalIcon /></a>

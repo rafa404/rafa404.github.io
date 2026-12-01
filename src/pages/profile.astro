@@ -1,0 +1,170 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ExternalIcon from '../components/ExternalIcon.astro';
+import { site, collaborators, education, experience, expertise } from '../data/site';
+import { publications } from '../data/publications';
+
+const collaboratorRecords = collaborators.map((collaborator) => ({
+  ...collaborator,
+  sharedPapers: publications.filter((publication) =>
+    publication.authors.some((author) => collaborator.authorAliases.some((alias) => alias === author)),
+  ).length,
+}));
+
+const graph = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  name: `${site.name} — Academic Profile`,
+  url: `${site.url}/profile/`,
+  mainEntity: {
+    '@type': 'Person',
+    name: site.name,
+    jobTitle: site.role,
+    affiliation: { '@type': 'Organization', name: site.affiliation },
+    homeLocation: { '@type': 'Place', name: site.location },
+    sameAs: [site.github, site.linkedin, site.scholar, site.researchGate],
+    award: 'CONMEDIA 2025 Presenter Certificate',
+  },
+};
+---
+
+<BaseLayout
+  title="Academic Profile & Collaborators | M.M. Golam Hafiz"
+  description="Academic profile of M.M. Golam Hafiz: experience, education, selected research collaborators, technical focus, and CONMEDIA 2025 presenter recognition."
+  ogType="profile"
+  graph={graph}
+>
+  <header class="page-hero profile-page-hero">
+    <div class="shell profile-page-hero-grid">
+      <div>
+        <p class="page-kicker mono">Academic profile</p>
+        <h1>Profile & collaborators.</h1>
+      </div>
+      <div>
+        <p>AI/ML researcher working on trustworthy medical imaging, personalized federated learning, uncertainty-aware prediction, and evaluation across sites and datasets.</p>
+        <div class="profile-page-links" aria-label="Profile resources">
+          <a href={site.cv} target="_blank" rel="noopener noreferrer">Open CV <ExternalIcon /></a>
+          <a href={site.scholar} target="_blank" rel="noopener noreferrer">Google Scholar <ExternalIcon /></a>
+          <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub <ExternalIcon /></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="academic-path" class="section profile-record-section" aria-labelledby="academic-path-title">
+    <div class="shell profile-section-grid">
+      <div class="profile-section-heading">
+        <p class="section-marker mono">Academic path</p>
+        <h2 id="academic-path-title">Experience & education.</h2>
+      </div>
+      <div class="profile-record-stack">
+        <section aria-labelledby="experience-title">
+          <h3 id="experience-title" class="profile-record-title">Experience</h3>
+          <div class="timeline">
+            {experience.map((item) => (
+              <article class="timeline-row">
+                <span class="timeline-period mono">{item.period}</span>
+                <div>
+                  <h4>{item.role}</h4>
+                  <strong>{item.organization}</strong>
+                  <p>{item.detail}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section aria-labelledby="education-title">
+          <h3 id="education-title" class="profile-record-title">Education</h3>
+          <div class="timeline">
+            {education.map((item) => (
+              <article class="timeline-row">
+                <span class="timeline-period mono">{item.period}</span>
+                <div>
+                  <h4>{item.degree}</h4>
+                  <strong>{item.institution}</strong>
+                  <p>{item.result}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section id="collaborators" class="section collaborators-section" aria-labelledby="collaborators-title">
+    <div class="shell profile-section-grid">
+      <div class="profile-section-heading">
+        <p class="section-marker mono">Research network</p>
+        <h2 id="collaborators-title">Selected collaborators.</h2>
+        <p>Shared-paper counts are calculated from the publication record on this site.</p>
+      </div>
+      <div class="collaborator-ledger">
+        {collaboratorRecords.map((collaborator, index) => (
+          <article class="collaborator-row">
+            <span class="collaborator-index mono" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <div class="collaborator-identity">
+              <h3>
+                {'url' in collaborator ? (
+                  <a href={collaborator.url} target="_blank" rel="noopener noreferrer">{collaborator.name} <ExternalIcon /></a>
+                ) : collaborator.name}
+              </h3>
+              <p>{collaborator.relation}</p>
+            </div>
+            <p class="collaborator-focus">{collaborator.focus}</p>
+            <span class="collaborator-count mono">{collaborator.sharedPapers} shared {collaborator.sharedPapers === 1 ? 'paper' : 'papers'}</span>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="recognition" class="section recognition-section" aria-labelledby="recognition-title">
+    <div class="shell recognition-layout">
+      <figure class="certificate-figure">
+        <a href="/certificates/conmedia-2025-presenter-certificate.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the full CONMEDIA 2025 presenter certificate">
+          <img
+            src="/certificates/conmedia-2025-presenter-certificate.jpg"
+            width="3510"
+            height="2482"
+            loading="lazy"
+            decoding="async"
+            alt="CONMEDIA 2025 presenter certificate awarded to M. M. Golam Hafiz for presenting the brain tumor MRI classification paper."
+          />
+        </a>
+        <figcaption>Original certificate image, displayed without alteration.</figcaption>
+      </figure>
+      <div class="recognition-copy">
+        <p class="section-marker mono">Conference presentation</p>
+        <h2 id="recognition-title">CONMEDIA 2025 presenter.</h2>
+        <p>Presenter of “Comparative Analysis of Deep Learning Architectures for Brain Tumor Classification Using MRI Images” at CONMEDIA 2025, part of the CIC 2025 Joint Conference.</p>
+        <dl class="recognition-details">
+          <div><dt>Paper</dt><dd>#1571204824</dd></div>
+          <div><dt>Venue</dt><dd>Multimedia University, Malacca, Malaysia</dd></div>
+          <div><dt>Dates</dt><dd>14–17 October 2025</dd></div>
+        </dl>
+        <div class="recognition-links">
+          <a class="button button-dark" href="/certificates/conmedia-2025-presenter-certificate.jpg" target="_blank" rel="noopener noreferrer">Open Full Certificate</a>
+          <a href="/publications/2025-conmedia-brain-tumor-mri/">View Paper Record</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section expertise-section" aria-labelledby="expertise-title">
+    <div class="shell profile-section-grid">
+      <div class="profile-section-heading">
+        <p class="section-marker mono">Methods</p>
+        <h2 id="expertise-title">Technical focus.</h2>
+      </div>
+      <dl class="expertise-list">
+        {expertise.map(([label, detail]) => (
+          <div class="expertise-row">
+            <dt>{label}</dt>
+            <dd>{detail}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+</BaseLayout>
