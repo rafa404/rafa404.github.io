@@ -2,14 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ExternalIcon from '../components/ExternalIcon.astro';
 import { site, collaborators, education, experience, expertise } from '../data/site';
-import { publications } from '../data/publications';
-
-const collaboratorRecords = collaborators.map((collaborator) => ({
-  ...collaborator,
-  sharedPapers: publications.filter((publication) =>
-    publication.authors.some((author) => collaborator.authorAliases.some((alias) => alias === author)),
-  ).length,
-}));
 
 const graph = {
   '@context': 'https://schema.org',
@@ -97,22 +89,50 @@ const graph = {
       <div class="profile-section-heading">
         <p class="section-marker mono">Research network</p>
         <h2 id="collaborators-title">Selected collaborators.</h2>
-        <p>Shared-paper counts are calculated from the publication record on this site.</p>
+        <p>Researchers and mentors across trustworthy AI, medical imaging, and machine learning.</p>
       </div>
-      <div class="collaborator-ledger">
-        {collaboratorRecords.map((collaborator, index) => (
-          <article class="collaborator-row">
-            <span class="collaborator-index mono" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-            <div class="collaborator-identity">
-              <h3>
-                {'url' in collaborator ? (
-                  <a href={collaborator.url} target="_blank" rel="noopener noreferrer">{collaborator.name} <ExternalIcon /></a>
-                ) : collaborator.name}
-              </h3>
-              <p>{collaborator.relation}</p>
+      <div class="collaborator-directory">
+        {collaborators.map((collaborator, index) => (
+          <article class="collaborator-card">
+            <div class="collaborator-portrait-wrap">
+              {'image' in collaborator ? (
+                <a
+                  class="collaborator-portrait-link"
+                  href={collaborator.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open the public profile used to verify ${collaborator.name}`}
+                >
+                  <img
+                    class="collaborator-portrait"
+                    src={collaborator.image}
+                    width="720"
+                    height="720"
+                    loading="lazy"
+                    decoding="async"
+                    style={`object-position: ${collaborator.imagePosition}`}
+                    alt={`Portrait of ${collaborator.name}`}
+                  />
+                </a>
+              ) : (
+                <div class="collaborator-monogram" aria-hidden="true">{collaborator.initials}</div>
+              )}
+              <span class="collaborator-index mono" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
             </div>
-            <p class="collaborator-focus">{collaborator.focus}</p>
-            <span class="collaborator-count mono">{collaborator.sharedPapers} shared {collaborator.sharedPapers === 1 ? 'paper' : 'papers'}</span>
+            <div class="collaborator-card-body">
+              <p class="collaborator-relation mono">{collaborator.relation}</p>
+              <h3>{collaborator.name}</h3>
+              <p class="collaborator-role">{collaborator.role}</p>
+              <p class="collaborator-institution">{collaborator.institution}</p>
+              <p class="collaborator-focus">{collaborator.focus}</p>
+            </div>
+            <nav class="collaborator-links" aria-label={`${collaborator.name} profiles`}>
+              {collaborator.profiles.map((profile) => (
+                <a href={profile.href} target="_blank" rel="noopener noreferrer">
+                  {profile.label} <ExternalIcon />
+                </a>
+              ))}
+            </nav>
           </article>
         ))}
       </div>

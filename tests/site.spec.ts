@@ -83,9 +83,27 @@ test('profile organizes collaborators and the original CONMEDIA presenter certif
   await page.goto('/profile/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Profile & collaborators.');
 
-  const dipta = page.locator('.collaborator-row').filter({ hasText: 'Dipta Justin Gomes' });
-  await expect(dipta.getByRole('link', { name: /Dipta Justin Gomes/i })).toHaveAttribute('href', 'https://sites.google.com/view/diptajgomes/home');
-  await expect(dipta.getByText('2 shared papers', { exact: true })).toBeVisible();
+  const cards = page.locator('.collaborator-card');
+  await expect(cards).toHaveCount(6);
+  await expect(page.getByText(/shared papers?/i)).toHaveCount(0);
+
+  const aliMoni = cards.filter({ hasText: 'Prof. Mohammad Ali Moni' });
+  await expect(aliMoni.getByRole('link', { name: 'Scholar', exact: true })).toHaveAttribute('href', /user=JnwcUwkAAAAJ/);
+  await expect(aliMoni.getByRole('link', { name: 'ResearchGate', exact: true })).toHaveAttribute('href', /Mohammad-Ali-Moni/);
+
+  const rakibul = cards.filter({ hasText: 'Md. Rakibul Islam' });
+  await expect(rakibul.getByText('Doctoral Student', { exact: true })).toBeVisible();
+  await expect(rakibul.getByRole('link', { name: 'University', exact: true })).toHaveAttribute('href', /es\.mdu\.se\/staff\/4861/);
+
+  const muhtasim = cards.filter({ hasText: 'Muhammad Muhtasim Shahriar' });
+  await expect(muhtasim.getByText('Research Intern', { exact: true })).toBeVisible();
+  await expect(muhtasim.getByText('NeuronTree.AI', { exact: true })).toBeVisible();
+
+  for (const portrait of await page.locator('.collaborator-portrait').all()) {
+    await portrait.scrollIntoViewIfNeeded();
+    await expect(portrait).toBeVisible();
+    await expect.poll(() => portrait.evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  }
 
   const certificate = page.locator('.certificate-figure img');
   await expect(certificate).toBeVisible();
