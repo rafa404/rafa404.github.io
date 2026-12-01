@@ -40,16 +40,10 @@ export const researchAreas = [
 
 export const experience = [
   {
-    period: 'Dec 2026 — present',
+    period: 'Feb 2026 — present',
     role: 'Research Assistant',
     organization: 'AMIR Lab, American International University-Bangladesh',
     detail: 'Research on trustworthy medical AI, personalized federated learning, uncertainty-aware verification, domain generalization, and diffusion modelling under Prof. Dr. Muhammad Firoz Mridha.',
-  },
-  {
-    period: 'Feb 2026 — Nov 2026',
-    role: 'AI/ML Research Intern',
-    organization: 'AMIR Lab, American International University-Bangladesh',
-    detail: 'Completed an extended research appointment with responsibilities later certified as consistent with those of a Research Assistant.',
   },
   {
     period: 'Mar 2026 — Jun 2026',
@@ -111,7 +105,7 @@ export const collaborators = [
     relation: 'Research collaborator',
     focus: 'Machine learning, digital health, computer vision, and bioinformatics',
     image: '/collaborators/mohammad-ali-moni.webp',
-    imagePosition: '50% 42%',
+    imagePosition: '50% 0%',
     source: 'https://researchoutput.csu.edu.au/en/persons/mohammad-ali-moni/',
     profiles: [
       { label: 'Scholar', href: 'https://scholar.google.com/citations?hl=en&user=JnwcUwkAAAAJ' },
@@ -126,7 +120,7 @@ export const collaborators = [
     relation: 'Research collaborator',
     focus: 'Medical imaging, federated learning, and explainable AI',
     image: '/collaborators/dipta-justin-gomes.webp',
-    imagePosition: '50% 25%',
+    imagePosition: '50% 0%',
     source: 'https://sites.google.com/view/diptajgomes/home',
     profiles: [
       { label: 'Scholar', href: 'https://scholar.google.com/citations?hl=en&user=BYv-NDYAAAAJ' },

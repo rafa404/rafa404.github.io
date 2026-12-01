@@ -84,6 +84,11 @@ test('profile organizes collaborators and the original CONMEDIA presenter certif
   await page.goto('/profile/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Profile & collaborators.');
 
+  const academicPath = page.locator('#academic-path');
+  await expect(academicPath.getByRole('heading', { name: 'Research Assistant', exact: true })).toBeVisible();
+  await expect(academicPath.getByText('Feb 2026 — present', { exact: true })).toBeVisible();
+  await expect(academicPath.getByText('AI/ML Research Intern', { exact: true })).toHaveCount(0);
+
   const cards = page.locator('.collaborator-card');
   await expect(cards).toHaveCount(6);
   await expect(page.getByText(/shared papers?/i)).toHaveCount(0);
@@ -91,6 +96,10 @@ test('profile organizes collaborators and the original CONMEDIA presenter certif
   const aliMoni = cards.filter({ hasText: 'Prof. Mohammad Ali Moni' });
   await expect(aliMoni.getByRole('link', { name: 'Scholar', exact: true })).toHaveAttribute('href', /user=JnwcUwkAAAAJ/);
   await expect(aliMoni.getByRole('link', { name: 'ResearchGate', exact: true })).toHaveAttribute('href', /Mohammad-Ali-Moni/);
+  await expect(aliMoni.locator('.collaborator-portrait')).toHaveCSS('object-position', '50% 0%');
+
+  const dipta = cards.filter({ hasText: 'Dipta Justin Gomes' });
+  await expect(dipta.locator('.collaborator-portrait')).toHaveCSS('object-position', '50% 0%');
 
   const rakibul = cards.filter({ hasText: 'Md. Rakibul Islam' });
   await expect(rakibul.getByText('Doctoral Student', { exact: true })).toBeVisible();
