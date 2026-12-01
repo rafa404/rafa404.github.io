@@ -40,10 +40,16 @@ export const researchAreas = [
 
 export const experience = [
   {
-    period: 'Feb 2026 — present',
-    role: 'AI/ML Research Intern',
+    period: 'Dec 2026 — present',
+    role: 'Research Assistant',
     organization: 'AMIR Lab, American International University-Bangladesh',
     detail: 'Research on trustworthy medical AI, personalized federated learning, uncertainty-aware verification, domain generalization, and diffusion modelling under Prof. Dr. Muhammad Firoz Mridha.',
+  },
+  {
+    period: 'Feb 2026 — Nov 2026',
+    role: 'AI/ML Research Intern',
+    organization: 'AMIR Lab, American International University-Bangladesh',
+    detail: 'Completed an extended research appointment with responsibilities later certified as consistent with those of a Research Assistant.',
   },
   {
     period: 'Mar 2026 — Jun 2026',

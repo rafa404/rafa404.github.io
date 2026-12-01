@@ -76,6 +76,7 @@ test('homepage exposes the portrait, profile links, and a compact structure', as
   await expect(page.locator('.profile-portrait img')).toBeVisible();
   await expect(page.getByRole('link', { name: /ResearchGate/i }).first()).toHaveAttribute('href', /researchgate\.net\/profile\/Mm-Hafiz/);
   await expect(page.getByRole('link', { name: 'View full profile', exact: true })).toHaveAttribute('href', '/profile/');
+  await expect(page.locator('.profile-affiliation').getByText('Research Assistant', { exact: true })).toBeVisible();
   await expect(page.locator('.architecture-gallery')).toHaveCount(0);
 });
 
@@ -105,7 +106,19 @@ test('profile organizes collaborators and the original CONMEDIA presenter certif
     await expect.poll(() => portrait.evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   }
 
-  const certificate = page.locator('.certificate-figure img');
+  const researchCertificate = page.locator('.research-certificate-figure');
+  await researchCertificate.scrollIntoViewIfNeeded();
+  await expect(researchCertificate.getByRole('img')).toBeVisible();
+  await expect.poll(() => researchCertificate.getByRole('img').evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBe(960);
+  await expect(page.getByRole('heading', { name: 'Research Assistant.', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Open Signed Certificate', exact: true })).toHaveAttribute('href', '/documents/mm-golam-hafiz-research-experience-certificate.pdf');
+
+  const researchCertificateResponse = await request.get('/documents/mm-golam-hafiz-research-experience-certificate.pdf');
+  expect(researchCertificateResponse.status()).toBe(200);
+  expect(researchCertificateResponse.headers()['content-type']).toContain('application/pdf');
+  expect((await researchCertificateResponse.body()).byteLength).toBe(897_912);
+
+  const certificate = page.locator('.recognition-section .certificate-figure img');
   await expect(certificate).toBeVisible();
   await expect(certificate).toHaveAttribute('src', '/certificates/conmedia-2025-presenter-certificate.jpg');
   await expect.poll(() => certificate.evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBe(3510);

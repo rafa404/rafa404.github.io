@@ -402,13 +402,18 @@ p { text-wrap: pretty; }
 
 .recognition-section { background: var(--paper); }
 .recognition-layout { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(18rem, 0.68fr); gap: clamp(2.5rem, 7vw, 7rem); align-items: center; }
+.research-credential-section { border-block: 1px solid var(--rule); background: var(--paper); }
+.credential-layout { grid-template-columns: minmax(18rem, 0.78fr) minmax(0, 1.22fr); }
+.research-certificate-figure { width: min(100%, 33rem); justify-self: center; }
 .certificate-figure { margin: 0; }
 .certificate-figure > a { display: block; padding: clamp(0.4rem, 1vw, 0.75rem); border: 1px solid var(--rule-dark); background: var(--surface); overflow: hidden; }
 .certificate-figure img { width: 100%; aspect-ratio: 3510 / 2482; object-fit: contain; transition: transform 220ms ease-out; }
+.research-certificate-figure img { aspect-ratio: 960 / 1357; }
 .certificate-figure > a:hover img { transform: scale(1.008); }
 .certificate-figure figcaption { margin-top: 0.65rem; color: var(--ink-muted); font-size: 0.76rem; }
 .recognition-copy h2 { max-width: 12ch; margin-top: 0.75rem; font-size: clamp(2rem, 3.2vw, 3rem); letter-spacing: -0.035em; }
 .recognition-copy > p:not(.section-marker) { max-width: 52ch; margin: 1rem 0 0; color: var(--ink-soft); }
+.credential-copy .credential-note { padding-left: 1rem; border-left: 2px solid var(--signal); }
 .recognition-details { margin: 1.5rem 0 0; border-top: 1px solid var(--ink); }
 .recognition-details > div { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 1rem; padding-block: 0.75rem; border-bottom: 1px solid var(--rule); }
 .recognition-details dt { color: var(--ink-muted); font-size: 0.76rem; }
