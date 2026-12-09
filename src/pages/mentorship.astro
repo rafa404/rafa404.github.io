@@ -1,0 +1,170 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { researchInterests, site } from '../data/site';
+
+const guidanceGroups = [
+  {
+    title: 'Research framing',
+    items: ['Research proposal refinement', 'Literature review', 'Research gap identification', 'Research methodology development'],
+  },
+  {
+    title: 'Methods & implementation',
+    items: ['Artificial intelligence and machine learning', 'Deep learning implementation', 'Computer vision and medical image analysis', 'Federated learning', 'Dataset selection and preprocessing'],
+  },
+  {
+    title: 'Evaluation & communication',
+    items: ['Experimental design', 'Baseline implementation and comparative evaluation', 'Ablation studies', 'Cross-dataset validation', 'Statistical evaluation', 'Research reproducibility', 'Scientific writing and manuscript preparation guidance'],
+  },
+] as const;
+
+const prerequisites = [
+  'Your own preliminary research proposal',
+  'A clearly defined research problem',
+  'Basic knowledge of artificial intelligence or machine learning',
+  'Foundational programming knowledge, preferably Python',
+  'Willingness to read and understand academic research papers',
+  'Commitment to independent learning, implementation, and experimentation',
+] as const;
+
+const emailBody = [
+  'Full Name:',
+  '',
+  'University and Department:',
+  '',
+  'Current Academic Level:',
+  '',
+  'Research Area:',
+  '',
+  'Proposed Research Topic:',
+  '',
+  'Brief Research Proposal:',
+  '',
+  'Existing Programming and Technical Skills:',
+  '',
+  'Relevant Research Experience:',
+  '',
+  'Current Research Progress:',
+  '',
+  'Expected Research Timeline:',
+  '',
+  'GitHub or Portfolio Link (Optional):',
+  '',
+  'Type of Research Guidance Required:',
+  '',
+  'Please attach your preliminary research proposal.',
+].join('\n');
+
+const contactHref = `mailto:${site.email}?subject=${encodeURIComponent('Research Supervision and Collaboration Inquiry')}&body=${encodeURIComponent(emailBody)}`;
+
+const graph = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Research Supervision & Collaboration',
+  description: 'Academic research guidance and potential collaboration for motivated students with a preliminary proposal and foundational technical knowledge.',
+  url: `${site.url}/mentorship/`,
+  author: {
+    '@type': 'Person',
+    name: site.name,
+    jobTitle: site.role,
+    affiliation: { '@type': 'Organization', name: site.affiliation },
+  },
+  about: researchInterests,
+};
+---
+
+<BaseLayout
+  title="Research Supervision & Collaboration | M.M. Golam Hafiz"
+  description="Academic research guidance and potential collaboration with M.M. Golam Hafiz for prepared students with a proposal and foundational technical knowledge."
+  graph={graph}
+>
+  <header class="page-hero guidance-hero">
+    <div class="shell guidance-hero-grid">
+      <div>
+        <p class="page-kicker mono">Research guidance</p>
+        <h1>Research Supervision & Collaboration</h1>
+      </div>
+      <div class="guidance-introduction">
+        <p>I welcome motivated students interested in developing their research skills in artificial intelligence, machine learning, computer vision, medical image analysis, federated learning, and related fields.</p>
+        <p>Students seeking research guidance or supervision support are welcome to contact me, provided they already have a preliminary research proposal, foundational technical knowledge, and a genuine willingness to conduct independent research.</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="section guidance-purpose" aria-labelledby="guidance-purpose-title">
+    <div class="shell guidance-split">
+      <div>
+        <p class="section-marker mono">Purpose</p>
+        <h2 id="guidance-purpose-title">Learning to conduct rigorous research.</h2>
+      </div>
+      <div class="guidance-prose">
+        <p>My aim is to help students develop the skills necessary to formulate meaningful research questions, identify research gaps, design rigorous experiments, critically evaluate methodologies, and communicate scientific findings effectively.</p>
+        <p>I am also open to potential research collaborations with motivated students and researchers whose interests align with my research areas.</p>
+        <p>I offer informal research guidance as a Research Assistant and researcher. I am not acting as a faculty member, principal investigator, or formally appointed university thesis supervisor.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section guidance-areas-section" aria-labelledby="guidance-areas-title">
+    <div class="shell">
+      <div class="dossier-heading compact">
+        <div>
+          <p class="section-marker mono">Areas of guidance</p>
+          <h2 id="guidance-areas-title">From research question to reproducible evidence.</h2>
+        </div>
+        <p>Guidance is shaped by research alignment, the student’s existing preparation, and the stage of the proposed work.</p>
+      </div>
+      <div class="guidance-area-grid">
+        {guidanceGroups.map((group, index) => (
+          <article class="guidance-area-card">
+            <span class="mono" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <h3>{group.title}</h3>
+            <ul>{group.items.map((item) => <li>{item}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section guidance-prerequisites" aria-labelledby="prerequisites-title">
+    <div class="shell guidance-split">
+      <div>
+        <p class="section-marker mono">Before contacting</p>
+        <h2 id="prerequisites-title">Preparation is mandatory.</h2>
+        <p>A preliminary research proposal and foundational technical knowledge are required.</p>
+      </div>
+      <div>
+        <ul class="prerequisite-list">
+          {prerequisites.map((prerequisite) => <li>{prerequisite}</li>)}
+        </ul>
+        <p class="prerequisite-note">This guidance is intended for students who genuinely want to learn research and take responsibility for their own reading, implementation, experimentation, and writing. Availability depends on research alignment, student commitment, and my current workload.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section integrity-section" aria-labelledby="integrity-title">
+    <div class="shell integrity-panel">
+      <div>
+        <p class="section-marker mono">Academic integrity</p>
+        <h2 id="integrity-title">Independent work and genuine contribution.</h2>
+      </div>
+      <div>
+        <p>Research guidance should strengthen independent thinking, genuine intellectual contribution, reproducible experimentation, and responsible academic conduct. Publication or acceptance cannot be guaranteed, and research projects will not be completed on a student’s behalf.</p>
+        <p>Any research collaboration or authorship must reflect genuine intellectual and practical contributions.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section guidance-contact" aria-labelledby="guidance-contact-title">
+    <div class="shell guidance-contact-panel">
+      <div>
+        <p class="section-marker mono">Contact</p>
+        <h2 id="guidance-contact-title">Begin with a clear proposal.</h2>
+        <p>Email the requested background information and attach your preliminary research proposal. A concise, specific inquiry makes it easier to assess research alignment.</p>
+      </div>
+      <div class="guidance-contact-action">
+        <a class="button button-light" href={contactHref}>Contact for Research Guidance</a>
+        <span class="mono">{site.email}</span>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,27 @@
+---
+import { publications } from '../data/publications';
+import { currentResearchPublicationIds } from '../data/projects';
+
+const currentResearch = currentResearchPublicationIds
+  .map((id) => publications.find((publication) => publication.id === id))
+  .filter((publication) => publication !== undefined);
+---
+
+<div class="current-research-grid">
+  {currentResearch.map((project, index) => (
+    <article class="current-research-card">
+      <div class="current-research-card-head">
+        <div>
+          <span class="current-research-index mono" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          <p class="current-research-name mono">{project.shortTitle}</p>
+        </div>
+        <span class:list={['status', project.status.toLowerCase().replaceAll(' ', '-')]}>{project.status}</span>
+      </div>
+      <h3>{project.title}</h3>
+      {project.summary && <p>{project.summary}</p>}
+      <ul aria-label={`${project.shortTitle} research areas`}>
+        {project.areas.map((area) => <li>{area}</li>)}
+      </ul>
+    </article>
+  ))}
+</div>

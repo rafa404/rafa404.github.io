@@ -1,4 +1,17 @@
-export type PublicationStatus = 'Published' | 'In press' | 'Under review' | 'Submitted';
+export type PublicationStatus =
+  | 'Published'
+  | 'In press'
+  | 'Under review'
+  | 'Submitted'
+  | 'Manuscript in Preparation'
+  | 'Research Ongoing';
+
+export type PublicationType =
+  | 'Journal article'
+  | 'Conference paper'
+  | 'Journal manuscript'
+  | 'Research manuscript'
+  | 'Research project';
 
 export interface PublicPreprint {
   id: string;
@@ -12,9 +25,10 @@ export interface Publication {
   title: string;
   authors: string[];
   status: PublicationStatus;
+  type: PublicationType;
   year?: number;
   publishedDate?: string;
-  venue: string;
+  venue?: string;
   publisher?: string;
   volume?: string;
   pages?: string;
@@ -41,6 +55,7 @@ export const publications: Publication[] = [
     title: 'Swin-MSEG-Pro: Uncertainty-aware boundary-focused swin transformer with deep supervision for reliable gastrointestinal polyp segmentation',
     authors: ['Muhammad Muhtasim Shahriar', 'M.M. Golam Hafiz', 'M.F. Mridha', 'Md. Rakibul Islam'],
     status: 'Published',
+    type: 'Journal article',
     year: 2026,
     publishedDate: '2026-12',
     venue: 'Array',
@@ -65,6 +80,7 @@ export const publications: Publication[] = [
     title: 'Federated Deep Learning with Client Communication Graphs for Osteosarcoma Histopathology Image Classification',
     authors: ['M. M. Golam Hafiz', 'Muhammad Muhtasim Shahriar', 'Md. Kishor Morol', 'Sadek Al Prince', 'Safia Akter Simi', 'Dip Nandi', 'Md. Abdullah Al Jubair'],
     status: 'Published',
+    type: 'Conference paper',
     year: 2026,
     publishedDate: '2026-08-03',
     venue: '28th International Conference on Pattern Recognition (ICPR 2026), Main Track',
@@ -87,6 +103,7 @@ export const publications: Publication[] = [
     title: 'FedPAXA-Net: Prototype-aligned personalized federated learning for multi-client gastrointestinal endoscopy image classification',
     authors: ['Muhammad Muhtasim Shahriar', 'M. M. Golam Hafiz', 'Md. Rakibul Islam', 'M. F. Mridha'],
     status: 'Published',
+    type: 'Journal article',
     year: 2026,
     publishedDate: '2026-09-30',
     venue: 'Intelligence-Based Medicine',
@@ -108,6 +125,7 @@ export const publications: Publication[] = [
     title: 'Comparative Analysis of Deep Learning Architectures for Brain Tumor Classification Using MRI Images',
     authors: ['Muhammad Muhtasim Shahriar', 'M. M. Golam Hafiz', 'Riadul Islam Rabbi', 'Tze Hui Liew', 'Fatema Mostafa Tarin', 'Ekramul Haque Tusher'],
     status: 'Published',
+    type: 'Conference paper',
     year: 2025,
     publishedDate: '2025-10-14',
     venue: '8th International Conference on New Media Studies (CONMEDIA 2025)',
@@ -127,6 +145,7 @@ export const publications: Publication[] = [
     title: 'End-to-End Deep Learning Framework for Kidney MRI Segmentation and Explainable CKD Detection Using Transfer Learning',
     authors: ['Md. Owafeeuzzaman Patwary', 'Apurbo Biswas', 'Muhammad Muhtasim Shahriar', 'M. M. Golam Hafiz', 'Morzia Momo', 'Kazi Tanvir', 'Md. Reazul Islam', 'Dipta Gomes'],
     status: 'In press',
+    type: 'Conference paper',
     year: 2026,
     venue: 'ECCT 2026',
     officialUrl: 'https://confecct.com/',
@@ -141,6 +160,7 @@ export const publications: Publication[] = [
     title: 'FedHisto-PAST: Parameter-Efficient Stain-Aware Federated Learning for Cross-Site Lung Histopathology Classification',
     authors: ['Muhammad Muhtasim Shahriar', 'M. M. Golam Hafiz', 'Saad Aloteibi', 'Mohammad Ali Moni'],
     status: 'Submitted',
+    type: 'Journal manuscript',
     year: 2026,
     venue: 'Engineering Applications of Artificial Intelligence',
     publisher: 'Elsevier',
@@ -161,6 +181,7 @@ export const publications: Publication[] = [
     title: 'GesturePolypSeg: An HCI Interface for Explainable and Uncertainty-Aware Binary Polyp Segmentation',
     authors: ['M. M. Hafiz', 'Md. Ashikur Rahman Shakib', 'Md. Maruf Hossain', 'Muntasir Mehrab', 'Md. Arafat Rahaman Sifat', 'Abdus Salam'],
     status: 'In press',
+    type: 'Conference paper',
     year: 2026,
     venue: 'International Conference on Computing Advancements (ICCA 2026)',
     officialUrl: 'https://icca.aiub.edu/',
@@ -176,6 +197,7 @@ export const publications: Publication[] = [
     title: 'Comparative Evaluation of CNN, Hybrid, and Transformer Architectures for Nuclei Segmentation in Histopathology',
     authors: ['A. K. M. Shahriar Emtiaz', 'M. M. Golam Hafiz', 'Mamun Mahmud', 'Muhammad Muhtasim Shahriar', 'Md. Kishor Morol'],
     status: 'In press',
+    type: 'Conference paper',
     year: 2026,
     venue: 'IEEE BECITHCON 2026',
     publisher: 'IEEE',
@@ -191,6 +213,7 @@ export const publications: Publication[] = [
     title: 'Privacy-Aware Federated Benchmarking and Explainability for Multi-Class Histopathology Image Classification',
     authors: ['Muhammad Muhtasim Shahriar', 'Mamun Mahmud', 'M. M. Golam Hafiz', 'Dipta Justin Gomes', 'Md. Mohammad Ali Moni'],
     status: 'In press',
+    type: 'Conference paper',
     year: 2026,
     venue: 'Digital Image Computing: Techniques and Applications (DICTA 2026)',
     publisher: 'IEEE',
@@ -206,6 +229,7 @@ export const publications: Publication[] = [
     title: 'DiffBiz-Guard: Inference-Time Numerical Business-Rule Guidance for Auditable Synthetic Tabular Data Release',
     authors: ['M.M. Golam Hafiz', 'Safia Akter Simi', 'Md. Rakibul Islam', 'M. F. Mridha'],
     status: 'Under review',
+    type: 'Journal manuscript',
     venue: 'Machine Learning with Applications',
     publisher: 'Elsevier',
     summary: 'Inference-time numerical business-rule guidance for more auditable synthetic tabular data release.',
@@ -220,6 +244,7 @@ export const publications: Publication[] = [
     title: 'Reliable Prerequisite-Aware Learning Path Recommendation under Uncertain Knowledge Structures: Long-Horizon Evaluation and Cross-Dataset Validation',
     authors: ['M.M. Golam Hafiz', 'A. K. M. Shahriar Emtiaz', 'Safia Akter Simi', 'Md. Rakibul Islam', 'M. F. Mridha'],
     status: 'Under review',
+    type: 'Journal manuscript',
     year: 2026,
     venue: 'Computers & Education: Artificial Intelligence',
     publisher: 'Elsevier',
@@ -241,6 +266,7 @@ export const publications: Publication[] = [
     title: 'DiffusionRef-IMU: Guide-Anchored Residual Diffusion for Cross-Location Inertial Measurement Unit Translation',
     authors: ['M.M. Golam Hafiz', 'Safia Akter Simi', 'Md. Rakibul Islam', 'M. F. Mridha'],
     status: 'Under review',
+    type: 'Journal manuscript',
     year: 2026,
     venue: 'Results in Engineering',
     publisher: 'Elsevier',
@@ -262,6 +288,7 @@ export const publications: Publication[] = [
     title: 'Learning When to Verify: Verification-Gain Routing for Compute-Budgeted Cross-Architecture Polyp Segmentation under Domain Shift',
     authors: ['M.M. Golam Hafiz', 'Safia Akter Simi', 'M. F. Mridha'],
     status: 'Under review',
+    type: 'Journal manuscript',
     venue: 'Transactions on Machine Learning Research (TMLR)',
     officialUrl: 'https://openreview.net/forum?id=ZVPqkmgsas',
     areas: ['Polyp segmentation', 'Adaptive verification', 'Domain shift'],
@@ -270,15 +297,52 @@ export const publications: Publication[] = [
   },
   {
     id: 'vm-unet-medical-segmentation',
-    shortTitle: 'VM-UNet VSS Depth Study',
-    title: 'Isolating the Effects of VSS Depth Reduction and Residual Vision Mamba Refinement in VM-UNet for Medical Image Segmentation',
+    shortTitle: 'VSS Depth & Vision Mamba',
+    title: 'Controlled Decomposition of VSS Depth and Residual Vision Mamba Refinement for Efficient Medical Image Segmentation',
     authors: ['M.M. Golam Hafiz', 'Mahmud Al Ashiq', 'Pranto Biswas', 'Md. Rakibul Islam', 'M. F. Mridha'],
     status: 'Submitted',
+    type: 'Journal manuscript',
     venue: 'Array',
     publisher: 'Elsevier',
     summary: 'A controlled study of VSS depth reduction and residual Vision Mamba refinement across medical image segmentation datasets.',
     contribution: 'Led the controlled architecture study, multi-dataset ablations, robustness analysis, and first-author manuscript drafting.',
     areas: ['Medical image segmentation', 'Vision Mamba', 'Architecture ablation'],
+    featured: false,
+    metadataOnly: true,
+  },
+  {
+    id: 'hepaguard-x-liver-ct',
+    shortTitle: 'HepaGuard-X',
+    title: 'Separating Voxel Ranking and Predicted Volume in Multigrid Liver CT Segmentation',
+    authors: ['M.M. Golam Hafiz', 'M. F. Mridha'],
+    status: 'Manuscript in Preparation',
+    type: 'Research manuscript',
+    summary: 'Investigating the relationship between voxel ranking, predicted volume, and segmentation performance in volumetric liver CT imaging, with an emphasis on reliable evaluation and cross-dataset generalization.',
+    areas: ['3D medical image segmentation', 'Volumetric CT analysis', 'Voxel ranking', 'Predicted volume', 'Multigrid inference', 'Cross-dataset generalization', 'Reliable segmentation evaluation'],
+    featured: false,
+    metadataOnly: true,
+  },
+  {
+    id: 'fedrasp-colorectal-histopathology',
+    shortTitle: 'FedRASP',
+    title: 'FedRASP: Reconstruction-Quality-Guided Stain Perturbation and Robust Paired Learning for Federated Colorectal Histopathology Classification',
+    authors: ['Badhon Kumar Biswas', 'M.M. Golam Hafiz', 'M. F. Mridha'],
+    status: 'Manuscript in Preparation',
+    type: 'Research manuscript',
+    summary: 'Investigating reconstruction-quality-guided stain perturbation and robust paired learning for federated colorectal histopathology classification across heterogeneous imaging collections.',
+    areas: ['Federated learning', 'Computational pathology', 'Colorectal histopathology', 'Stain variability', 'Reconstruction quality', 'Robust paired learning', 'Domain generalization'],
+    featured: false,
+    metadataOnly: true,
+  },
+  {
+    id: 'cellgemma-reliability-estimation',
+    shortTitle: 'CellGemma',
+    title: 'Beyond Confidence: Gene-Level Omission-Aware Reliability Estimation for Cancer Drug Perturbation Prediction with CellGemma',
+    authors: ['Safia Akter Simi', 'M.M. Golam Hafiz', 'M. F. Mridha'],
+    status: 'Research Ongoing',
+    type: 'Research project',
+    summary: 'Investigating gene-level omission-aware reliability estimation for cancer drug perturbation predictions using single-cell foundation models.',
+    areas: ['Single-cell foundation models', 'Computational biology', 'Cancer drug perturbation prediction', 'Gene-level reliability estimation', 'Omission-aware evaluation', 'Trustworthy biological AI'],
     featured: false,
     metadataOnly: true,
   },

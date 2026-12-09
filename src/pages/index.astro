@@ -2,9 +2,10 @@
 import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PublicationCard from '../components/PublicationCard.astro';
+import CurrentResearchGrid from '../components/CurrentResearchGrid.astro';
 import ExternalIcon from '../components/ExternalIcon.astro';
 import portrait from '../assets/profile/mm-golam-hafiz.jpg';
-import { site, researchAreas, experience, education } from '../data/site';
+import { site, researchInterests, experience, education } from '../data/site';
 import { publications } from '../data/publications';
 
 const selectedIds = [
@@ -15,10 +16,6 @@ const selectedIds = [
 const selected = selectedIds
   .map((id) => publications.find((publication) => publication.id === id))
   .filter((publication) => publication !== undefined);
-const currentWork = publications
-  .filter((publication) => ['Under review', 'Submitted'].includes(publication.status))
-  .sort((a, b) => Number(a.status === 'Submitted') - Number(b.status === 'Submitted'));
-
 const graph = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -31,7 +28,7 @@ const graph = {
       homeLocation: { '@type': 'Place', name: site.location },
       url: site.url,
       sameAs: [site.github, site.linkedin, site.scholar, site.researchGate],
-      knowsAbout: researchAreas.map((area) => area.title),
+      knowsAbout: researchInterests,
     },
     {
       '@type': 'WebSite',
@@ -53,8 +50,8 @@ const graph = {
 ---
 
 <BaseLayout
-  title="M.M. Golam Hafiz | Trustworthy Medical AI Researcher"
-  description="Research portfolio of M.M. Golam Hafiz: trustworthy medical AI, uncertainty-aware imaging, personalized federated learning, and cross-site robustness."
+  title="M.M. Golam Hafiz | Research Assistant in Trustworthy AI"
+  description="Academic portfolio of M.M. Golam Hafiz, a Research Assistant working on trustworthy AI, medical image analysis, federated learning, and reliable evaluation."
   ogType="profile"
   graph={graph}
 >
@@ -70,7 +67,7 @@ const graph = {
           <a href={site.scholar} target="_blank" rel="noopener noreferrer">Google Scholar <ExternalIcon /></a>
           <a href={site.researchGate} target="_blank" rel="noopener noreferrer">ResearchGate <ExternalIcon /></a>
         </div>
-        <p class="profile-affiliation"><strong>Research Assistant</strong><span>{site.affiliation}</span></p>
+        <p class="profile-affiliation"><strong>{experience[0].role}</strong><span>{site.affiliation}</span></p>
       </div>
 
       <figure class="profile-portrait">
@@ -108,37 +105,19 @@ const graph = {
     </div>
   </section>
 
-  <section class="section current-work-section" aria-labelledby="current-work-title">
-    <div class="shell current-work-layout">
-      <div class="current-work-intro">
-        <p class="section-marker mono">Current manuscripts</p>
-        <h2 id="current-work-title">Under review and submitted.</h2>
-        <p>Open versions and public submission records are linked where available.</p>
+  <section class="section current-research-section" aria-labelledby="current-research-title">
+    <div class="shell">
+      <div class="dossier-heading compact">
+        <div>
+          <p class="section-marker mono">Current research</p>
+          <h2 id="current-research-title">Questions now in development.</h2>
+        </div>
+        <p>Three active directions spanning reliable volumetric segmentation, federated computational pathology, and biological foundation models.</p>
       </div>
-      <div class="current-work-list">
-        {currentWork.map((publication) => (
-          <article class="current-work-row">
-            <div class="current-work-meta">
-              <span class:list={['status', publication.status.toLowerCase().replaceAll(' ', '-')]}>{publication.status}</span>
-              {publication.preprint && <span class="availability mono">Public preprint</span>}
-            </div>
-            <div>
-              <h3>
-                {publication.metadataOnly ? (
-                  publication.officialUrl
-                    ? <a href={publication.officialUrl} target="_blank" rel="noopener noreferrer">{publication.shortTitle}</a>
-                    : publication.shortTitle
-                ) : <a href={`/publications/${publication.id}/`}>{publication.shortTitle}</a>}
-              </h3>
-              <p>{publication.venue}</p>
-            </div>
-            {publication.preprint ? (
-              <a class="row-link" href={publication.preprint.url} target="_blank" rel="noopener noreferrer">arXiv <ExternalIcon /></a>
-            ) : publication.metadataOnly && publication.officialUrl ? (
-              <a class="row-link" href={publication.officialUrl} target="_blank" rel="noopener noreferrer">OpenReview <ExternalIcon /></a>
-            ) : null}
-          </article>
-        ))}
+      <CurrentResearchGrid />
+      <div class="section-links">
+        <a class="text-link" href="/research/#current-research">View research context</a>
+        <a class="text-link" href="/publications/">View the complete research record</a>
       </div>
     </div>
   </section>
@@ -154,6 +133,7 @@ const graph = {
         <div><dt>Education</dt><dd>{education[0].degree}, {education[0].institution}</dd></div>
         <div><dt>Collaborators</dt><dd><a href="/profile/#collaborators">Selected research collaborators</a></dd></div>
         <div><dt>Recognition</dt><dd><a href="/profile/#recognition">CONMEDIA 2025 presenter certificate</a></dd></div>
+        <div><dt>Research guidance</dt><dd><a href="/mentorship/">Guidance for motivated students</a></dd></div>
       </dl>
       <div class="essentials-links">
         <a class="button button-dark" href="/profile/">View full profile</a>

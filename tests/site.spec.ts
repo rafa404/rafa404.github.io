@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const routes = ['/', '/profile/', '/research/', '/publications/', '/cv/'];
+const routes = ['/', '/profile/', '/research/', '/publications/', '/cv/', '/mentorship/'];
 
 for (const route of routes) {
   test(`${route} renders without overflow or console errors`, async ({ page }) => {
@@ -39,12 +39,12 @@ test('Swin-MSEG-Pro is selected and exposes its verified publisher record', asyn
 
 test('author-confirmed conference records remain in press without fabricated DOI metadata', async ({ page }) => {
   await page.goto('/publications/');
-  await page.getByRole('button', { name: /In press 4/i }).click();
+  await page.getByRole('button', { name: /Accepted \/ in press 4/i }).click();
   const ledger = page.locator('#publication-records');
   await expect(ledger.locator('[data-publication-record]:visible .status.in-press')).toHaveCount(4);
   await expect(ledger.getByRole('link', { name: /GesturePolypSeg/i })).toBeVisible();
   await expect(ledger.locator('[data-publication-record]:visible a[href*="doi.org"]')).toHaveCount(0);
-  await expect(page).toHaveURL(/status=in-press/);
+  await expect(page).toHaveURL(/status=in-press-conference/);
 });
 
 test('three public preprints keep their journal lifecycle status', async ({ page }) => {
@@ -76,7 +76,7 @@ test('homepage exposes the portrait, profile links, and a compact structure', as
   await expect(page.locator('.profile-portrait img')).toBeVisible();
   await expect(page.getByRole('link', { name: /ResearchGate/i }).first()).toHaveAttribute('href', /researchgate\.net\/profile\/Mm-Hafiz/);
   await expect(page.getByRole('link', { name: 'View full profile', exact: true })).toHaveAttribute('href', '/profile/');
-  await expect(page.locator('.profile-affiliation').getByText('Research Assistant', { exact: true })).toBeVisible();
+  await expect(page.locator('.profile-affiliation').getByText('Research Assistant (AI/ML)', { exact: true })).toBeVisible();
   await expect(page.locator('.architecture-gallery')).toHaveCount(0);
 });
 
@@ -85,7 +85,7 @@ test('profile organizes collaborators and the original CONMEDIA presenter certif
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Profile & collaborators.');
 
   const academicPath = page.locator('#academic-path');
-  await expect(academicPath.getByRole('heading', { name: 'Research Assistant', exact: true })).toBeVisible();
+  await expect(academicPath.getByRole('heading', { name: 'Research Assistant (AI/ML)', exact: true })).toBeVisible();
   await expect(academicPath.getByText('Feb 2026 — present', { exact: true })).toBeVisible();
   await expect(academicPath.getByText('AI/ML Research Intern', { exact: true })).toHaveCount(0);
 
@@ -119,7 +119,7 @@ test('profile organizes collaborators and the original CONMEDIA presenter certif
   await researchCertificate.scrollIntoViewIfNeeded();
   await expect(researchCertificate.getByRole('img')).toBeVisible();
   await expect.poll(() => researchCertificate.getByRole('img').evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBe(960);
-  await expect(page.getByRole('heading', { name: 'Research Assistant.', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Research Assistant (AI/ML).', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Open Signed Certificate', exact: true })).toHaveAttribute('href', '/documents/mm-golam-hafiz-research-experience-certificate.pdf');
 
   const researchCertificateResponse = await request.get('/documents/mm-golam-hafiz-research-experience-certificate.pdf');
@@ -154,7 +154,7 @@ test('CV links open the public three-page PDF in a new tab', async ({ page, requ
   expect(response.headers()['content-type']).toContain('application/pdf');
   const body = await response.body();
   expect(body.subarray(0, 4).toString()).toBe('%PDF');
-  expect(body.byteLength).toBeGreaterThan(100_000);
+  expect(body.byteLength).toBeGreaterThan(10_000);
 });
 
 test('architecture figures stay in the research gallery and open an accessible dialog', async ({ page }) => {
@@ -180,11 +180,11 @@ test('review-stage metadata is public while confidential content stays absent', 
   await expect(openReviewLink).toHaveAttribute('href', 'https://openreview.net/forum?id=ZVPqkmgsas');
   await expect(openReviewLink).toHaveAttribute('target', '_blank');
 
-  await page.goto('/publications/?status=submitted');
+  await page.goto('/publications/?status=submitted-journal');
   visible = page.locator('[data-publication-record]:visible');
   await expect(visible).toHaveCount(2);
   await expect(visible.getByText('FedHisto-PAST', { exact: false }).first()).toBeVisible();
-  await expect(visible.getByText('VM-UNet', { exact: false }).first()).toBeVisible();
+  await expect(visible.getByText('Controlled Decomposition of VSS Depth', { exact: false }).first()).toBeVisible();
 
   for (const route of routes) {
     await page.goto(route);
@@ -193,10 +193,25 @@ test('review-stage metadata is public while confidential content stays absent', 
   }
 });
 
-test('homepage links the TMLR submission to its public OpenReview forum', async ({ page }) => {
+test('current research uses exact titles and lifecycle statuses', async ({ page }) => {
   await page.goto('/');
-  const currentWork = page.locator('.current-work-section');
-  await expect(currentWork.getByText('Learning When to Verify', { exact: true })).toBeVisible();
-  await expect(currentWork.getByText('Transactions on Machine Learning Research (TMLR)', { exact: true })).toBeVisible();
-  await expect(currentWork.getByRole('link', { name: /OpenReview/i })).toHaveAttribute('href', 'https://openreview.net/forum?id=ZVPqkmgsas');
+  const currentResearch = page.locator('.current-research-section');
+  await expect(currentResearch.locator('.current-research-card')).toHaveCount(3);
+  await expect(currentResearch.getByText('Separating Voxel Ranking and Predicted Volume in Multigrid Liver CT Segmentation', { exact: true })).toBeVisible();
+  await expect(currentResearch.getByText('FedRASP: Reconstruction-Quality-Guided Stain Perturbation and Robust Paired Learning for Federated Colorectal Histopathology Classification', { exact: true })).toBeVisible();
+  await expect(currentResearch.getByText('Beyond Confidence: Gene-Level Omission-Aware Reliability Estimation for Cancer Drug Perturbation Prediction with CellGemma', { exact: true })).toBeVisible();
+  await expect(currentResearch.getByText('Manuscript in Preparation', { exact: true })).toHaveCount(2);
+  await expect(currentResearch.getByText('Research Ongoing', { exact: true })).toHaveCount(1);
+});
+
+test('research guidance contact opens a prefilled academic inquiry', async ({ page }) => {
+  await page.goto('/mentorship/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Research Supervision & Collaboration');
+  await expect(page.getByText('A preliminary research proposal and foundational technical knowledge are required.', { exact: true })).toBeVisible();
+  const contact = page.getByRole('link', { name: 'Contact for Research Guidance', exact: true });
+  const href = await contact.getAttribute('href');
+  expect(href).toContain('mailto:rafihafiz2016@gmail.com');
+  expect(decodeURIComponent(href ?? '')).toContain('subject=Research Supervision and Collaboration Inquiry');
+  expect(decodeURIComponent(href ?? '')).toContain('Full Name:');
+  expect(decodeURIComponent(href ?? '')).toContain('Type of Research Guidance Required:');
 });

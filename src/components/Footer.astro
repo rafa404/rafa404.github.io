@@ -9,7 +9,9 @@ import { site } from '../data/site';
       <p class="footer-name">{site.name}</p>
       <p class="footer-note">Research in medical imaging, federated learning, uncertainty, and robust clinical AI.</p>
     </div>
-    <div class="footer-links" aria-label="External profiles">
+    <div class="footer-links" aria-label="Research and profile links">
+      <a href="/mentorship/">Research Guidance</a>
+      <a href={`mailto:${site.email}`}>Email</a>
       <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub <ExternalIcon /></a>
       <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <ExternalIcon /></a>
       <a href={site.scholar} target="_blank" rel="noopener noreferrer">Google Scholar <ExternalIcon /></a>

@@ -1,17 +1,18 @@
 export const site = {
   name: 'M.M. Golam Hafiz',
-  role: 'AI/ML Researcher',
-  affiliation: 'AMIR Lab · American International University-Bangladesh',
+  role: 'Research Assistant (AI/ML)',
+  affiliation: 'Advanced Machine Intelligence Research Lab (AMIR Lab)',
   location: 'Dhaka, Bangladesh',
   description:
     'Research in trustworthy medical AI, computational pathology, personalized federated learning, uncertainty quantification, and cross-site robustness.',
   statement:
-    'I study how medical AI systems remain reliable when data are distributed, evidence is uncertain, and deployment shifts across sites.',
+    'I study reliable learning systems for medical imaging, computational pathology, distributed data, and biological prediction under uncertainty and dataset shift.',
   url: 'https://rafa404.github.io',
   github: 'https://github.com/rafa404',
   linkedin: 'https://linkedin.com/in/hafizrafi',
   scholar: 'https://scholar.google.com/citations?hl=en&user=ia5NgssAAAAJ',
   researchGate: 'https://www.researchgate.net/profile/Mm-Hafiz',
+  email: 'rafihafiz2016@gmail.com',
   cv: '/documents/mm-golam-hafiz-academic-cv.pdf',
 } as const;
 
@@ -38,12 +39,28 @@ export const researchAreas = [
   },
 ] as const;
 
+export const researchInterests = [
+  'Trustworthy and Reliable AI',
+  'Medical Image Analysis',
+  'Computer Vision',
+  'Computational Pathology',
+  'Federated and Personalized Learning',
+  'Uncertainty Quantification',
+  'Calibration and Selective Prediction',
+  'Domain Generalization',
+  'Cross-Dataset Robustness',
+  'Physics-Aware Machine Learning',
+  'Generative and Diffusion-Based Modeling',
+  'Graph-Based and Structured Learning',
+  'Biological Foundation Models',
+] as const;
+
 export const experience = [
   {
     period: 'Feb 2026 — present',
-    role: 'Research Assistant',
-    organization: 'AMIR Lab, American International University-Bangladesh',
-    detail: 'Research on trustworthy medical AI, personalized federated learning, uncertainty-aware verification, domain generalization, and diffusion modelling under Prof. Dr. Muhammad Firoz Mridha.',
+    role: 'Research Assistant (AI/ML)',
+    organization: 'Advanced Machine Intelligence Research Lab (AMIR Lab)',
+    detail: 'Research at American International University-Bangladesh on trustworthy medical AI, personalized federated learning, uncertainty-aware verification, domain generalization, and diffusion modelling under Prof. Dr. Muhammad Firoz Mridha.',
   },
   {
     period: 'Mar 2026 — Jun 2026',

@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArchitectureGallery from '../components/ArchitectureGallery.astro';
+import CurrentResearchGrid from '../components/CurrentResearchGrid.astro';
 import ExternalIcon from '../components/ExternalIcon.astro';
-import { researchAreas } from '../data/site';
+import { researchInterests } from '../data/site';
 import { publications } from '../data/publications';
 
 const contributionOrder = [
@@ -21,7 +22,7 @@ const contributionPapers = contributionOrder
 
 <BaseLayout
   title="Research Contributions | M.M. Golam Hafiz"
-  description="Research contributions by M.M. Golam Hafiz in trustworthy medical AI, federated learning, uncertainty-aware prediction, and robust cross-dataset evaluation."
+  description="Current research and selected contributions by M.M. Golam Hafiz in trustworthy AI, medical imaging, computational pathology, federated learning, and robust evaluation."
 >
   <header class="page-hero research-page-hero">
     <div class="shell research-hero-grid">
@@ -32,11 +33,24 @@ const contributionPapers = contributionOrder
       <div>
         <p>I build and evaluate learning systems for settings where data are distributed, labels or boundaries are uncertain, and performance must hold beyond one development dataset.</p>
         <ul class="research-theme-list" aria-label="Research themes">
-          {researchAreas.map((area) => <li>{area.title}</li>)}
+          {researchInterests.map((interest) => <li>{interest}</li>)}
         </ul>
       </div>
     </div>
   </header>
+
+  <section id="current-research" class="section current-research-section" aria-labelledby="current-research-title">
+    <div class="shell">
+      <div class="dossier-heading compact">
+        <div>
+          <p class="section-marker mono">Current research</p>
+          <h2 id="current-research-title">Active research directions.</h2>
+        </div>
+        <p>Work in development is presented at a concise public level without unpublished results, submission identifiers, or private manuscript materials.</p>
+      </div>
+      <CurrentResearchGrid />
+    </div>
+  </section>
 
   <section class="section contribution-section" aria-labelledby="contributions-title">
     <div class="shell">

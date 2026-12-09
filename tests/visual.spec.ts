@@ -5,6 +5,7 @@ const routes = [
   { path: '/profile/', name: 'profile' },
   { path: '/research/', name: 'research' },
   { path: '/publications/', name: 'publications-index' },
+  { path: '/mentorship/', name: 'research-guidance' },
   { path: '/publications/2026-icpr-fed-ccg-osteosarcoma/', name: 'publication' },
   { path: '/publications/fedhisto-past-arxiv-2026/', name: 'fedhisto-preprint' },
 ];

@@ -36,7 +36,7 @@ const article = {
   ...(publication.publishedDate ? { publishedTime: publication.publishedDate } : {}),
   authors: publication.authors,
   tags: publication.areas,
-  section: publication.venue,
+  ...(publication.venue ? { section: publication.venue } : {}),
 };
 ---
 

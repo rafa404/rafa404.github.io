@@ -23,7 +23,7 @@ const officialLabel = publication.officialUrl?.includes('openreview.net') ? 'Ope
           {publication.rankingLabel} <span>· {publication.rankingSource}</span>
         </a>
       )}
-      <span>{publication.venue}</span>
+      {publication.venue && <span>{publication.venue}</span>}
       {publication.year && <span>{publication.year}</span>}
     </div>
     <h3>

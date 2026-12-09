@@ -45,3 +45,9 @@ export const researchSystems: ResearchSystem[] = [
     linkLabel: 'Read public preprint',
   },
 ];
+
+export const currentResearchPublicationIds = [
+  'hepaguard-x-liver-ct',
+  'fedrasp-colorectal-histopathology',
+  'cellgemma-reliability-estimation',
+] as const;

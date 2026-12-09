@@ -6,35 +6,51 @@ import { publications, type PublicationStatus } from '../../data/publications';
 const statusOrder: Record<PublicationStatus, number> = {
   Published: 0,
   'In press': 1,
-  'Under review': 2,
-  Submitted: 3,
+  Submitted: 2,
+  'Under review': 3,
+  'Manuscript in Preparation': 4,
+  'Research Ongoing': 5,
 };
 const records = [...publications].sort((a, b) => statusOrder[a.status] - statusOrder[b.status]);
 const statusCount = (status: PublicationStatus) => records.filter((record) => record.status === status).length;
 const preprintCount = records.filter((record) => record.preprint).length;
+
+const categoryKey = (record: (typeof records)[number]) => {
+  if (record.status === 'Published' && record.type === 'Journal article') return 'published-journal';
+  if (record.status === 'Published' && record.type === 'Conference paper') return 'published-conference';
+  if (record.status === 'In press' && record.type === 'Conference paper') return 'in-press-conference';
+  if (record.status === 'Submitted') return 'submitted-journal';
+  if (record.status === 'Under review') return 'under-review';
+  if (record.status === 'Manuscript in Preparation') return 'in-preparation';
+  return 'ongoing-research';
+};
+const categoryCount = (key: string) => records.filter((record) => categoryKey(record) === key).length;
 const filterOptions = [
   { key: 'all', label: 'All', count: records.length },
-  { key: 'published', label: 'Published', count: statusCount('Published') },
-  { key: 'in-press', label: 'In press', count: statusCount('In press') },
-  { key: 'under-review', label: 'Under review', count: statusCount('Under review') },
-  { key: 'submitted', label: 'Submitted', count: statusCount('Submitted') },
+  { key: 'published-journal', label: 'Published journals', count: categoryCount('published-journal') },
+  { key: 'published-conference', label: 'Published conferences', count: categoryCount('published-conference') },
+  { key: 'in-press-conference', label: 'Accepted / in press', count: categoryCount('in-press-conference') },
+  { key: 'submitted-journal', label: 'Submitted journals', count: categoryCount('submitted-journal') },
+  { key: 'under-review', label: 'Under review', count: categoryCount('under-review') },
+  { key: 'in-preparation', label: 'In preparation', count: categoryCount('in-preparation') },
+  { key: 'ongoing-research', label: 'Ongoing research', count: categoryCount('ongoing-research') },
   { key: 'public-preprint', label: 'Public preprint', count: preprintCount },
 ];
 ---
 
 <BaseLayout
   title="Publications | M.M. Golam Hafiz"
-  description="Published, in-press, under-review, submitted, and publicly available preprint research by M.M. Golam Hafiz."
+  description="Research record of M.M. Golam Hafiz: published and accepted papers, submitted and under-review manuscripts, work in preparation, and ongoing research."
 >
   <header class="page-hero publication-index-hero">
     <div class="shell publication-index-grid">
       <div>
-        <p class="page-kicker mono">Publication record · November 2026</p>
+        <p class="page-kicker mono">Research record · December 2026</p>
         <h1>Publications.</h1>
       </div>
       <div>
         <p>Peer-reviewed work and current manuscripts across medical imaging, federated learning, robust evaluation, and applied machine learning.</p>
-        <p class="record-summary-line mono">{statusCount('Published')} published · {statusCount('In press')} in press · {statusCount('Under review')} under review · {statusCount('Submitted')} submitted · {preprintCount} public preprints</p>
+        <p class="record-summary-line mono">{statusCount('Published')} published · {statusCount('In press')} accepted / in press · {statusCount('Submitted')} submitted · {statusCount('Under review')} under review · {statusCount('Manuscript in Preparation')} in preparation · {statusCount('Research Ongoing')} ongoing</p>
       </div>
     </div>
   </header>
@@ -66,6 +82,7 @@ const filterOptions = [
           <div
             data-publication-record
             data-status={publication.status.toLowerCase().replaceAll(' ', '-')}
+            data-category={categoryKey(publication)}
             data-preprint={publication.preprint ? 'true' : 'false'}
           >
             <PublicationCard publication={publication} index={index} />
@@ -84,7 +101,7 @@ const filterOptions = [
       let visible = 0;
       records.forEach((record) => {
         const show = filter === 'all'
-          || (filter === 'public-preprint' ? record.dataset.preprint === 'true' : record.dataset.status === filter);
+          || (filter === 'public-preprint' ? record.dataset.preprint === 'true' : record.dataset.category === filter);
         record.hidden = !show;
         if (show) visible += 1;
       });
