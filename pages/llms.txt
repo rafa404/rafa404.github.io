@@ -3,6 +3,7 @@
 - [M.M. Golam Hafiz | Trustworthy AI and Medical Imaging](https://rafa404.github.io/research/)
 - [Publications | M.M. Golam Hafiz](https://rafa404.github.io/research/publications/)
 - [Research Experience and Education | M.M. Golam Hafiz](https://rafa404.github.io/research/experience/)
+- [Research Collaborations | M.M. Golam Hafiz](https://rafa404.github.io/research/collaborations/)
 - [Research Software and Engineering Projects | M.M. Golam Hafiz](https://rafa404.github.io/research/projects/)
 - [Curriculum Vitae | M.M. Golam Hafiz](https://rafa404.github.io/research/cv/)
 - [DiffBiz-Guard | Manuscript under review | M.M. Golam Hafiz](https://rafa404.github.io/research/publications/diffbiz-guard-synthetic-tabular/)
