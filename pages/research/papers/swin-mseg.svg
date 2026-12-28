@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <title>Mean per-image Dice across three seeds</title>
+  <desc>Array Table 4. The primary inference protocol scored 0.9153 on held-out Kvasir-SEG, 0.7174 on external ETIS-LaribPolypDB and 0.8527 on external CVC-ClinicDB. Each full track represents one.</desc>
+  <rect width="400" height="300" fill="#f4f7f7"/>
+  <g fill="#17374c" font-family="Georgia, serif" font-size="24">
+    <text x="30" y="72" font-weight="bold">Mean Dice</text>
+    <text x="30" y="122">Kvasir</text><text x="30" y="178">ETIS</text><text x="30" y="234">CVC</text>
+    <g text-anchor="end"><text x="372" y="122">0.9153</text><text x="372" y="178">0.7174</text><text x="372" y="234">0.8527</text></g>
+  </g>
+  <path stroke="#d6e4e6" stroke-width="18" d="M118 114h170m-170 56h170m-170 56h170"/>
+  <path stroke="#17374c" stroke-width="18" d="M118 114h155.601"/>
+  <path stroke="#08736b" stroke-width="18" d="M118 170h121.958M118 226h144.959"/>
+</svg>

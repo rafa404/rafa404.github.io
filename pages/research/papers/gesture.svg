@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" fill="#17374c" font-family="Georgia,serif" font-size="27" text-anchor="middle">
+  <title>GesturePolypSeg review controls</title>
+  <desc>The five gesture commands tested in ICCA 2026 Section 3.4. Mapping follows the public PyQt6 implementation. Wave selects the combined view.</desc>
+  <rect width="400" height="300" fill="#f4f7f7"/>
+  <g id="view-controls" stroke="#08736b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M200 118V87M189 98L200 87L211 98M200 183V214M189 203L200 214L211 203"/>
+    <path d="M156 150H123M134 139L123 150L134 161M244 150H277M266 139L277 150L266 161"/>
+  </g>
+  <g id="views">
+    <text x="200" y="70">Grad-CAM</text>
+    <text x="62" y="158">Prev.</text>
+    <text x="335" y="158">Next</text>
+    <text x="200" y="248">Mask</text>
+    <text x="200" y="147" fill="#08736b" font-size="23"><tspan x="200">Wave</tspan><tspan x="200" dy="23">All</tspan></text>
+  </g>
+</svg>

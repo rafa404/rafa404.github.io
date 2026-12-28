@@ -1,0 +1,76 @@
+/* Match the full frame of the original 1440 × 900 project screenshots. */
+#engineering .card-picture { aspect-ratio: 8 / 5; }
+
+/* Keep actions level across adjacent PRISM cards as the text wraps. */
+:is(#engineering, #software) .card-grid .card { display: flex; flex-direction: column; }
+:is(#engineering, #software) .card-body { flex-grow: 1; }
+:is(#engineering, #software) .card-body > div { display: flex; flex-direction: column; }
+:is(#engineering, #software) .markdown-compact { flex-grow: 1; }
+
+#document img { aspect-ratio: 210 / 297; object-fit: contain; background-color: white; }
+@media (pointer: coarse) {
+  #document a.inline-flex, .card .inline-flex.text-xs,
+  #positions a.inline-flex, #recognition a.inline-flex { min-height: 2.5rem; }
+  .card button.text-xs, .choice { min-height: 2rem; }
+}
+
+/* Keep the full profile below the fixed menu whenever it sticks. */
+.profile { position: static; }
+@media (min-width: 64rem) and (min-height: 47rem) {
+  .profile { position: sticky; top: 6rem; }
+}
+.profile > .text-center { margin-bottom: .5rem; }
+.profile > .flex.flex-wrap, .profile > .panel { margin-bottom: 1rem; }
+.profile > .panel > h2 { margin-bottom: .5rem; }
+.profile > .panel > div > div:not(:last-child) { margin-bottom: .25rem; }
+.profile > .flex.flex-wrap :is(a, button).p-2 { padding: .625rem; }
+
+.portrait {
+  width: min(100%, var(--photo-size));
+  border-radius: var(--photo);
+  margin-bottom: 1.25rem;
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+.portrait-next, .portrait-next img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+.portrait-next img { object-fit: cover; transition: opacity .65s ease; }
+.portrait-next img[aria-hidden="true"] { opacity: 0; }
+.portrait-pause {
+  position: absolute;
+  right: .5rem;
+  bottom: .5rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: rgb(15 23 42 / .82);
+  color: white;
+  display: grid;
+  place-items: center;
+}
+.portrait-pause svg { width: 1.125rem; }
+.portrait button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.portrait-pause:focus-visible { box-shadow: 0 0 0 3px white; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .portrait:hover { transform: scale(1.025); }
+}
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .portrait-pause { display: none; }
+}
+@media (max-width: 639px) {
+  .portrait { width: min(100%, 11.5rem); margin-bottom: 1rem; }
+  .profile > .panel { padding: .875rem 1rem; }
+  .profile > .panel > div { line-height: 1.35; }
+  main .grid:has(> div > .profile) { row-gap: 1.5rem; }
+}
+#featured_publications .card a.inline-flex { min-height: 2rem; font-size: .8125rem; }
+#featured_publications .card a.inline-flex:first-child { background: var(--primary); color: var(--background); }
+#featured_publications .card a.inline-flex:first-child:hover { background: var(--accent); color: var(--on-accent); }
+@media (pointer: coarse) {
+  .portrait-pause { width: 2.5rem; height: 2.5rem; }
+  #featured_publications .card a.inline-flex { min-height: 2.5rem; }
+}

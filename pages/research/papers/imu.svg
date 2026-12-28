@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" fill="#17374c" font-family="Georgia,serif" font-size="27" text-anchor="middle">
+  <title>Guide-anchored residual diffusion</title>
+  <desc>Explanatory decomposition of the refined target estimate from the DiffusionRef-IMU abstract, arXiv 2611.09323. The Direct network provides the guide and diffusion estimates the residual.</desc>
+  <rect width="400" height="300" fill="#f4f7f7"/>
+  <g id="sum" font-size="26">
+    <text x="97" y="77">Direct</text>
+    <text x="303" y="77" fill="#08736b">Diffusion</text>
+    <text x="97" y="118" font-size="32">Guide</text>
+    <text x="303" y="118" font-size="32" fill="#08736b">Residual</text>
+    <path d="M185 106H215M200 91V121" stroke="#17374c" stroke-width="4"/>
+  </g>
+  <path d="M97 137V164H303V137M200 164V198M189 187L200 198L211 187" stroke="#17374c" fill="none" stroke-width="4" stroke-linejoin="round"/>
+  <text x="200" y="243" font-size="31">Refined estimate</text>
+</svg>

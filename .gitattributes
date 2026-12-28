@@ -8,3 +8,6 @@
 *.png binary
 *.pdf binary
 *.webp binary
+
+# Deploy byte-for-byte static exports on Windows and Linux.
+pages/** -text

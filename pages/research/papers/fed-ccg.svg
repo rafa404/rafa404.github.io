@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <title>Client communication graph for EfficientNet-B7</title>
+  <desc>ICPR 2026, Figure 3b. Three simulated clients with equal displayed pairwise edge weights of 0.50. The plotted edges omit self-loops as in the paper.</desc>
+  <rect width="400" height="300" fill="#f4f7f7"/>
+  <g font-family="Georgia, serif" text-anchor="middle">
+    <path d="M200 80 77 220H323Z" stroke="#08736b" stroke-width="5" fill="none"/>
+    <g font-size="25" fill="#17374c" stroke="#f4f7f7" stroke-width="15" paint-order="stroke">
+      <text x="138" y="158">0.50</text>
+      <text x="262" y="158">0.50</text>
+      <text x="200" y="228">0.50</text>
+    </g>
+    <g fill="#17374c">
+      <circle cx="200" cy="80" r="35"/><circle cx="77" cy="220" r="35"/><circle cx="323" cy="220" r="35"/>
+    </g>
+    <g fill="white" font-size="28">
+      <text x="200" y="89">C₁</text><text x="77" y="229">C₂</text><text x="323" y="229">C₃</text>
+    </g>
+  </g>
+</svg>

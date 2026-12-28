@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" fill="#17374c" font-family="Georgia,serif" font-size="27" text-anchor="middle">
+  <title>Swin-UNet feature maps</title>
+  <desc>Spatial resolutions of the four Swin-T encoder stages, in pixels per side, in BECITHCON 2026 Figure 1. Squares show relative feature-map dimensions.</desc>
+  <rect width="400" height="300" fill="#f4f7f7"/>
+  <text x="200" y="72">Swin-T encoder</text>
+  <g id="spatial-resolutions" stroke="#08736b" stroke-width="3">
+    <rect x="35" y="96" width="112" height="112" fill="#d4ebe6"/>
+    <rect x="185" y="124" width="56" height="56" fill="#a2d2c7"/>
+    <rect x="271" y="138" width="28" height="28" fill="#63ad9d"/>
+    <rect x="335" y="145" width="14" height="14" fill="#08736b"/>
+    <path d="M91 96V208M35 152H147M213 124V180M185 152H241" stroke-width="2" stroke-dasharray="4 4"/>
+    <path d="M162 145L169 152L162 159M254 145L261 152L254 159M313 145L320 152L313 159" stroke="#17374c" fill="none"/>
+  </g>
+  <g font-family="Arial,sans-serif" font-size="23">
+    <text x="91" y="245">88²</text><text x="213" y="245">44²</text>
+    <text x="285" y="245">22²</text><text x="342" y="245">11²</text>
+  </g>
+</svg>

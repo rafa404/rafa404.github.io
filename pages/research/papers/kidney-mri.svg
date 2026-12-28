@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" fill="#17374c" font-family="Georgia,serif" font-size="27" text-anchor="middle">
+  <title>Nested skip connections in U-Net++</title>
+  <desc>Schematic of the ResNet34 encoder and nested decoder from ECCT 2026 Figure 2. The lines illustrate skip pathways, not a count of layers.</desc>
+  <rect width="400" height="300" fill="#f4f7f7"/>
+  <g id="resnet-and-decoder" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M64 80V128L132 183L200 228L268 183L336 128V80" fill="none" stroke="#17374c"/>
+    <path d="M64 128H336M132 183H268M132 183Q200 126 268 183" stroke="#08736b" fill="none"/>
+    <g fill="#17374c">
+      <circle cx="64" cy="128" r="12"/><circle cx="132" cy="183" r="12"/><circle cx="200" cy="228" r="12"/>
+    </g>
+    <g fill="#08736b">
+      <circle cx="336" cy="128" r="12"/><circle cx="268" cy="183" r="12"/>
+    </g>
+    
+    <path d="M327 88L336 79L345 88" stroke="#17374c" fill="none"/>
+  </g>
+  <text x="88" y="68">ResNet34</text>
+  <text x="311" y="68" fill="#08736b">U-Net++</text>
+</svg>
+

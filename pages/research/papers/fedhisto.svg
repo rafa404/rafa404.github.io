@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" fill="#17374c" font-family="Georgia,serif" font-size="27" text-anchor="middle">
+  <title>Stain-aware paired views</title>
+  <desc>Two schematic stain views use a shared frozen HIBOU-B backbone in FedHisto-PAST v2, arXiv 2609.31150. The colors identify views and do not represent tissue images.</desc>
+  <rect width="400" height="300" fill="#f4f7f7"/>
+  <g id="paired-views">
+    <text x="200" y="69">Paired stain views</text>
+    <g stroke-width="3">
+      <rect x="70" y="90" width="76" height="45" rx="3" stroke="#08736b" fill="#d4ebe6"/>
+      <rect x="254" y="90" width="76" height="45" rx="3" stroke="#a9512b" fill="#fae2ce"/>
+      <path d="M108 135V193M98 183L108 193L118 183M292 135V193M282 183L292 193L302 183" stroke="#17374c" stroke-width="4" stroke-linejoin="round" fill="none"/>
+    </g>
+    <text x="108" y="121" fill="#085c56">A</text>
+    <text x="292" y="121" fill="#873813">B</text>
+  </g>
+  <text x="200" y="238" font-size="30">Frozen HIBOU-B</text>
+</svg>
+

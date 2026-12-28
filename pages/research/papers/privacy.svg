@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" fill="#17374c" font-family="Georgia,serif" font-size="27" text-anchor="middle">
+  <title>Two-client FedAvg</title>
+  <desc>Reconstructed training loop from DICTA 2026 Section III.G. Each simulated client receives global parameters and returns local model updates.</desc>
+  <rect width="400" height="300" fill="#f4f7f7"/>
+  <g id="model-exchange" stroke-linejoin="round" stroke-linecap="round" stroke-width="4" fill="none">
+    <path d="M137 77H68V172M263 77H332V172M58 162L68 172L78 162M322 162L332 172L342 162" stroke="#17374c"/>
+    <path d="M102 172V107H153M298 172V107H247M143 97L153 107L143 117M257 97L247 107L257 117" stroke="#08736b"/>
+  </g>
+  <text x="200" y="80" font-size="29">FedAvg</text>
+  <g id="clients" stroke="#08736b" fill="#d4ebe6" stroke-width="3">
+    <rect x="53" y="184" width="64" height="25" rx="4"/>
+    <rect x="283" y="184" width="64" height="25" rx="4"/>
+    <path d="M65 196H87M295 196H317" stroke-width="4"/>
+  </g>
+  <text x="85" y="245">Client 1</text>
+  <text x="315" y="245">Client 2</text>
+  <text x="200" y="151" fill="#08736b" font-size="23"><tspan x="200">2 local</tspan><tspan x="200" dy="26">epochs</tspan></text>
+</svg>

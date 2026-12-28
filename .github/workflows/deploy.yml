@@ -21,10 +21,17 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
-      - name: Build with Astro
-        uses: withastro/action@v5
+      - name: Check the static PRISM export
+        run: node scripts/verify-pages.mjs
+      - name: Preserve existing public image URLs
+        run: |
+          cp -R public/collaborators pages/
+          cp public/mm-golam-hafiz-avatar.png pages/
+          cp public/certificates/research-experience-certificate.webp pages/certificates/
+      - name: Upload the reviewed site
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
-          node-version: 24
+          path: pages
 
   deploy:
     environment:
